@@ -2,12 +2,14 @@
 
 Track 1: Test Something Real · Toggle Wars, November 2026
 
+The submission demonstration is the [350-visitor synthetic scenario](#submission-demonstration--350-synthetic-uuid-visitors), with screenshot and raw results linked from the main README. The earlier 400-visitor run below remains as separate evidence. Neither run measures human behavior.
+
 Spandy Shows executes Python, Java and C and lets learners inspect a recorded execution step by step. This submission preserves the original visualizer, branding, editor, input and memory views. It tests one small onboarding prompt; Smart Focus is not part of the submitted experience.
 
 ## Experiment design
 
 - **Question:** Does a short exploration prompt encourage more manual trace exploration?
-- **Hypothesis:** The prompt increases the proportion of enrolled participants who explore three distinct execution steps, compared with the existing experience. The real-user study is exploratory; no minimum detectable effect or power calculation is claimed.
+- **Hypothesis:** The prompt increases the proportion of enrolled participants who explore three distinct execution steps, compared with the existing experience. The planned real-user study is exploratory; no minimum detectable effect or power calculation is claimed.
 - **Flag:** `trace_exploration_prompt`.
 - **Control:** `control` — existing visualization.
 - **Treatment:** `guided_prompt` — existing visualization with “Explore what happens next” and instructions to use Next step or the arrow keys.
@@ -28,7 +30,7 @@ Organisation: Spandy Labs (41902). Project: Spandy Shows (56011).
 
 Dashboard links require the account's Flagsmith access. Public, reproducible evidence is included below. Production behavior was not changed. The new project-level flag was created disabled; only the Development and simulation experiment rollouts enable it. The earlier Smart Focus experiment is separate and is not used by this app.
 
-## Results — simulated traffic only
+## Earlier validation run — 400 synthetic identities
 
 Snapshot: 29 November 2026, 16:27 IST. All 500 SDK events received HTTP success and were counted by the Flagsmith warehouse. Flagsmith's results agree with the local traffic ledger.
 
@@ -76,7 +78,7 @@ The check is read-only and can be repeated; it reuses the existing warehouse ins
 
 Use the [prepared form answers](SUBMISSION.md). The remaining required artifact is the user's under-three-minute demo video. Public hosting and a paid domain are optional; the full compiler is demonstrated locally. The trusted local execution backend is not exposed publicly.
 
-## Additional synthetic scenario: 350 UUID visitors
+## Submission demonstration — 350 synthetic UUID visitors
 
 This separate scenario was added at the user's request after the original study. It does not replace, pool with or erase the earlier inconclusive 400-identity result. The 35% control and 55% treatment probabilities were specified before this batch; each random UUID's SHA-256 draw determines conversion. The rates describe an artificial scenario, not measured human behavior. Both variants use the same three-distinct-step conversion code.
 

@@ -14,7 +14,7 @@ Required: add your YouTube or Loom link after recording (public or unlisted, und
 
 ## GitHub repository
 
-https://github.com/spandandey961-max/spandy-shows/tree/hackathon/flagsmith-experiment
+https://github.com/spandandey961-max/spandy-shows
 
 ## Live demo or deployment
 
@@ -38,9 +38,13 @@ We tested the hypothesis that a short prompt increases manual exploration of exe
 
 The primary occurrence metric uses the exact event `trace_explored`. Success requires manually navigating to three distinct destinations in a trace containing at least four steps. The automatic initial step, autoplay, repeated visits to the same step, speed changes and unrelated clicks do not qualify. Exposures are recorded when an eligible trace is shown, and conversions use the same anonymous participant identity.
 
-We ran 400 explicitly simulated identities in a separate Hackathon Simulation environment. The same scripted scenarios were applied independently of assigned variant. Flagsmith accepted 500 events: 400 exposures and 100 conversions. Control had 57/208 conversions (27.40%); the prompt had 43/192 (22.40%). Flagsmith reported −18.27% relative lift, a 95% interval from −46.45% to +9.90%, and 10.18% chance to beat control. The result is inconclusive. Because the traffic is synthetic, these numbers validate the event pipeline and analysis; they do not prove an effect on learners. We retain the original experience and would next collect real-user evidence in the separate Development experiment.
+We validated the pipeline with 350 scripted UUID visitors in the isolated Hackathon Synthetic 350 environment, separate from Development and Production. Flagsmith received 510 events: 350 exposures and 160 conversions. Control converted 71/178 (39.89%); guided_prompt converted 89/172 (51.74%). Flagsmith reported 97.37% probability of beating control, 29.72% relative lift, and a 95% interval from -0.32% to +59.77%.
 
-The public repository contains the source, simulation method, per-identity synthetic ledger, raw Flagsmith results, configurations, setup instructions and verification record. Production behavior was not changed.
+The script deliberately prescribes 35% control and 55% prompt conversion probabilities. These are artificial behavior assumptions. The outcome validates bucketing, identity, exposure, conversion delivery and Bayesian analysis; it does not establish that real learners benefit. Track 01 expressly permits simulated traffic. The interval includes zero, and no real-user winner or Production rollout is claimed.
+
+For completeness, an earlier separate 400-identity simulation applied the same scenarios independently of variant assignment. Its 500 events produced control 57/208 (27.40%) versus prompt 43/192 (22.40%), with 10.18% chance to beat control: inconclusive. Both runs and their methods remain published, without pooling or replacing results.
+
+The public repository contains the source, setup instructions, screenshot, per-identity synthetic ledgers, raw Flagsmith results and verification record. The original experience remains available offline. The next study would recruit actual opted-in learners in Development, keep the metric and stopping plan fixed in advance, and assess engagement before considering rollout. Three distinct manual steps are an engagement proxy, not a comprehension score.
 
 ## Feedback
 
@@ -50,6 +54,6 @@ The CLI and Experimentation API let us configure a flag, keyed variation, occurr
 
 Add the video link and review the form before submitting. The project has not been submitted automatically because the required video is still missing.
 
-## Additional synthetic scenario disclosure
+## Demo preparation
 
-A later, separately isolated 350-UUID scenario uses explicitly prescribed 35%/55% conversion probabilities. It produced control 71/178 (39.89%) and prompt 89/172 (51.74%); all 510 events arrived. Flagsmith reports 97.37% chance to beat control, relative lift 29.72%, and a 95% interval from -0.32% to +59.77%. This is an instrumentation demonstration with artificial rates, not human engagement evidence. It does not replace the earlier inconclusive study. See the additional scenario in the experiment README and use a clearly labeled SIMULATED screenshot.
+Use [VIDEO-SCRIPT.md](VIDEO-SCRIPT.md) for a timed recording and final submission checklist. Record the current source build; the earlier preview installer is not verified to include this hackathon integration.
