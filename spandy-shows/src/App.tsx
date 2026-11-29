@@ -1,10 +1,11 @@
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowUpRight,BookOpen,Check,ChevronDown,ChevronLeft,ChevronRight,Copy,Download,FileCode2,FolderOpen,HelpCircle,Link,LoaderCircle,Moon,Pause,Pencil,Play,Save,SkipBack,SkipForward,Sun,Terminal,Trash2,X} from 'lucide-react';
-import CodeEditor from './Editor';
+const CodeEditor=lazy(()=>import('./Editor'));
 import Diagram from './Diagram';
 import Output from './Output';
 import type {InputEcho} from './Output';
 import StepExplanation from './StepExplanation';
+import {useVisualisationExperiment} from './VisualisationExperiment';
 import {examples} from './examples';
 import {inspectorTrace} from './inspector';
 import {memoryAccesses} from './memoryAccess';
@@ -27,11 +28,12 @@ type PendingInput={id:number;line:number;type:'integer'|'number'|'character'|'te
 type Saved={id:string;title:string;language:Language;nativeMode?:'c'|'cpp';source?:string;stdin?:string;selectedStep:number;created:number;updated?:number};
 function readSaved():Saved[]{try{return JSON.parse(localStorage.getItem('spandy-shows-programs')||'[]')}catch{return []}}
 export default function App(){
- const draft=useRef(readDraft());
- const [language,setLanguage]=useState<Language>(draft.current?.language||'python'),[source,setSource]=useState(draft.current?.source??examples.python[0].source),[stdin,setStdin]=useState(''),[title,setTitle]=useState(draft.current?.title||examples.python[0].title);
- const [activeSaved,setActiveSaved]=useState<string|null>(draft.current?.id||null),[saveName,setSaveName]=useState(''),[renaming,setRenaming]=useState<Saved|null>(null),[saving,setSaving]=useState(false);
+ const [draft]=useState(readDraft);
+ const [documentVersion,setDocumentVersion]=useState(0);
+ const [language,setLanguage]=useState<Language>(draft?.language||'python'),[source,setSource]=useState(draft?.source??examples.python[0].source),[stdin,setStdin]=useState(''),[title,setTitle]=useState(draft?.title||examples.python[0].title);
+ const [activeSaved,setActiveSaved]=useState<string|null>(draft?.id||null),[saveName,setSaveName]=useState(''),[renaming,setRenaming]=useState<Saved|null>(null),[saving,setSaving]=useState(false);
  const [programArgs,setProgramArgs]=useState('');
- const [nativeMode,setNativeMode]=useState<'c'|'cpp'>(draft.current?.nativeMode==='cpp'?'cpp':'c');
+ const [nativeMode,setNativeMode]=useState<'c'|'cpp'>(draft?.nativeMode==='cpp'?'cpp':'c');
  const [programFiles,setProgramFiles]=useState<Record<string,string>>({}),[generatedFiles,setGeneratedFiles]=useState<Record<string,string>>({});
  const fileName=useMemo(()=>language==='c'&&nativeMode==='cpp'?'main.cpp':sourceFile(language,source),[language,source,nativeMode]);
  const [trace,setTrace]=useState<Trace|null>(null),[traceSource,setTraceSource]=useState(''),[step,setStep]=useState(0),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState(1),[execution,setExecution]=useState<Execution>('visualize');
@@ -60,7 +62,14 @@ export default function App(){
  const objectOrder=useMemo(()=>Object.keys(current?.objects||{}),[current]);
  const hasObjects=!stale&&Object.keys(current?.objects||{}).length>0;
  const playbackReady=execution==='visualize'&&!!trace&&!stale&&trace.steps.length>0;
+ const experiment=useVisualisationExperiment(playbackReady&&max>=3);
  const disabled=!playbackReady;
+ function visitStep(next:number,trusted:boolean){
+  if(!playbackReady)return;
+  const target=Math.max(0,Math.min(max,next));
+  setPlaying(false);setStep(target);
+  if(trusted&&target!==step)experiment.explore(String(runSerial.current),target,max+1);
+ }
  const atInput=!!pending&&(execution==='run'||step===max);
  const recordingState=useRef({max,running,waiting:!!pending});
  recordingState.current={max,running,waiting:!!pending};
@@ -134,7 +143,7 @@ export default function App(){
     const next=[...echoesRef.current,{id:request.id,offset:outputOffset,text:value,stepIndex:requestStep}];
     echoesRef.current=next;setEchoes(next);
    }
-   setPending(null);setResponse('');setPlaying(false);
+   setPending(current=>current?.id===request.id?null:current);setResponse('');setPlaying(false);
   }catch(e){if(serial===runSerial.current)setInputIssue((e as Error).message)}
   finally{if(serial===runSerial.current){inputSubmitting.current=false;setSending(false)}}
  }
@@ -152,6 +161,14 @@ export default function App(){
    if(serial!==runSerial.current){void api('/jobs/'+submitted.id,{method:'DELETE'});return;}
    job.current=submitted.id;
    let state=submitted,lastRequest=0,lastTraceCount=0,lastTraceFetch=0;
+   let accumulated:Trace|null=null;
+   async function receiveTrace(){
+    const chunk:Trace&{stepOffset:number}=await api('/jobs/'+submitted.id+'/trace?offset='+lastTraceCount);
+    if(chunk.stepOffset!==lastTraceCount)throw new Error('Replay steps arrived out of order.');
+    accumulated={...chunk,steps:[...(accumulated?.steps||[]),...chunk.steps]};
+    lastTraceCount=accumulated.steps.length;
+    return accumulated;
+   }
    while(['queued','running','waiting'].includes(state.status)){
     await new Promise(resolve=>setTimeout(resolve,100));if(serial!==runSerial.current)return;
     state=await api('/jobs/'+submitted.id);if(serial!==runSerial.current)return;
@@ -160,7 +177,7 @@ export default function App(){
     const newRequest=!!request&&request.id!==lastRequest;
     if(mode==='visualize'&&(((state.live?.traceSteps||0)>lastTraceCount&&performance.now()-lastTraceFetch>300)||newRequest)&&['queued','running','waiting'].includes(state.status)){
      lastTraceFetch=performance.now();
-     const partial:Trace|undefined=await api('/jobs/'+submitted.id+'/trace').catch(e=>{if(e.status!==409)throw e;});
+     const partial=await receiveTrace().catch(e=>{if(e.status!==409)throw e;return undefined;});
      if(serial!==runSerial.current)return;
      if(partial){lastTraceCount=partial.steps.length;setTrace(partial);frontier.current=Math.max(0,lastTraceCount-1);}
     }
@@ -171,7 +188,7 @@ export default function App(){
    }
    if(state.status==='cancelled'&&!state.error){if(serial===runSerial.current)tell('Execution cancelled.');return;}
    if(state.error)throw new Error(state.error);
-   const result:Trace=await api('/jobs/'+submitted.id+'/trace');if(serial!==runSerial.current)return;
+   const result:Trace=await receiveTrace();if(serial!==runSerial.current)return;
    setTrace(result);setTraceSource(code);setGeneratedFiles(state.files||{});
    const requested=requestedStep.current;
    setStep(n=>mode==='run'?Math.max(0,result.steps.length-1):retainedStep(n,result.steps.length,requested));requestedStep.current=null;
@@ -188,13 +205,13 @@ export default function App(){
    if(target?.closest('input,textarea,select,[contenteditable="true"]'))return;
    if(e.key==='Enter'&&!target?.closest('button,a')&&!running){e.preventDefault();void execute();return;}
    if(!trace||stale||execution!=='visualize')return;
-   if(e.key==='ArrowRight'){e.preventDefault();setPlaying(false);setStep(n=>e.ctrlKey||e.metaKey?max:Math.min(max,n+1));}
-   if(e.key==='ArrowLeft'){e.preventDefault();setPlaying(false);setStep(n=>e.ctrlKey||e.metaKey?0:Math.max(0,n-1));}
+   if(e.key==='ArrowRight'){e.preventDefault();visitStep(e.ctrlKey||e.metaKey?max:step+1,e.isTrusted);}
+   if(e.key==='ArrowLeft'){e.preventDefault();visitStep(e.ctrlKey||e.metaKey?0:step-1,e.isTrusted);}
    if(e.code==='Space'){if(target?.closest('button,a'))return;e.preventDefault();if(step===max&&!running)setStep(0);setPlaying(x=>!x);}
-   if(e.key==='Home'){e.preventDefault();setPlaying(false);setStep(0);}
-   if(e.key==='End'){e.preventDefault();setPlaying(false);setStep(max);}
+   if(e.key==='Home'){e.preventDefault();visitStep(0,e.isTrusted);}
+   if(e.key==='End'){e.preventDefault();visitStep(max,e.isTrusted);}
   };window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);
- },[trace,stale,running,modal,max,step,source,language,stdin,execution,title,pending,response,sending,programArgs,programFiles,nativeMode]);
+ },[trace,stale,running,modal,max,step,source,language,stdin,execution,title,pending,response,sending,programArgs,programFiles,nativeMode,experiment]);
  useEffect(()=>{
   if(initial.current)return;initial.current=true;
   void (async()=>{
@@ -202,7 +219,7 @@ export default function App(){
     const service=await api('/health');setHealth(service);
     if(desktop)setSaved(await api('/library/programs'));
     const params=new URLSearchParams(location.search),id=params.get('share')||params.get('program');
-    if(id){const program=await api(`/${params.has('share')?'shares':'programs'}/${encodeURIComponent(id)}`);setLanguage(program.language);setSource(program.source);setStdin(program.stdin);setTitle(program.title);setNativeMode(program.nativeMode==='cpp'?'cpp':'c');requestedStep.current=program.selectedStep;await execute('visualize',program.source,program.language,program.stdin,program.title,program.nativeMode==='cpp'?'cpp':'c');}
+    if(id){const program=await api(`/${params.has('share')?'shares':'programs'}/${encodeURIComponent(id)}`);setLanguage(program.language);setSource(program.source);setDocumentVersion(version=>version+1);setStdin(program.stdin);setTitle(program.title);setNativeMode(program.nativeMode==='cpp'?'cpp':'c');requestedStep.current=program.selectedStep;await execute('visualize',program.source,program.language,program.stdin,program.title,program.nativeMode==='cpp'?'cpp':'c');}
     else if(params.has('example')){const lang=params.get('language') as Language;if(['python','java','c'].includes(lang)){const example=examples[lang].find(ex=>ex.id===params.get('example'));if(example)load(example,lang);}}
    }catch(e){setError((e as Error).message)}
   })();
@@ -210,7 +227,7 @@ export default function App(){
  },[]);
  function edit(text:string){setSource(text);if(!activeSaved&&title===examples[language][0].title)setTitle(`Your ${languageName[language]} program`);setInputIssue('');setPlaying(false);if(running)void cancel();}
  async function cancel(){++runSerial.current;executing.current=false;inputSubmitting.current=false;setRunning(false);setPlaying(false);setPending(null);setSending(false);if(job.current){const id=job.current;job.current=null;await api('/jobs/'+id,{method:'DELETE'}).catch(()=>{});}tell('Execution cancelled.');}
- function load(example:Example,lang=language,compilerMode:'c'|'cpp'='c'){setNativeMode(compilerMode);if(running)void cancel();setActiveSaved(null);setLanguage(lang);setSource(example.source);setStdin(example.stdin||'');setTitle(example.title);setTrace(null);setEchoes([]);setPending(null);setLiveOutput('');setStep(0);setPlaying(false);setShowObjects(false);setError('');setInputIssue('');requestedStep.current=null;setModal(null);}
+ function load(example:Example,lang=language,compilerMode:'c'|'cpp'='c'){setNativeMode(compilerMode);if(running)void cancel();setActiveSaved(null);setLanguage(lang);setSource(example.source);setDocumentVersion(version=>version+1);setStdin(example.stdin||'');setTitle(example.title);setTrace(null);setEchoes([]);setPending(null);setLiveOutput('');setStep(0);setPlaying(false);setShowObjects(false);setError('');setInputIssue('');requestedStep.current=null;setModal(null);}
  function selectLanguage(lang:Language){if(lang!==language){if(detectLanguage(source)===lang)load({id:'your-code',title:`Your ${languageName[lang]} program`,source,stdin,category:'Your code',description:''},lang);else load(examples[lang][0],lang);}}
  function saveLocal(){setSaveName(title);setRenaming(null);setModal('save');}
  async function commitSave(){
@@ -264,7 +281,7 @@ export default function App(){
   <div className="workspace-grid">
    <section className="code-panel" aria-label="Source code">
     <div className="panel-top code-top"><div className="file-label"><FileCode2 size={16}/><span>{fileName}</span></div><div className="code-tools"><button className="copy-code" onClick={()=>void copyCode()} aria-label="Copy code" title="Copy code"><Copy size={15}/><span>Copy code</span></button><button className="icon-button" aria-label="Download source code" title="Download source code" onClick={download}><Download size={17}/></button></div></div>
-    <div className="editor-wrapper"><CodeEditor source={source} language={language} onChange={edit} line={execution==='visualize'?pending&&step===max?pending.line:current?.location?.line||(current?.event==='terminated'?trace?.diagnostics.find(d=>d.severity==='error'&&d.line)?.line:undefined):pending?.line} trace={stale?null:trace} theme={theme} onRun={()=>{if(!running)void execute('run')}} onVisualize={()=>{if(!running)void execute('visualize')}}/></div>
+    <div className="editor-wrapper"><Suspense fallback={<div role="status">Loading editor…</div>}><CodeEditor source={source} documentVersion={documentVersion} language={language} onChange={edit} line={execution==='visualize'?pending&&step===max?pending.line:current?.location?.line||(current?.event==='terminated'?trace?.diagnostics.find(d=>d.severity==='error'&&d.line)?.line:undefined):pending?.line} trace={stale?null:trace} theme={theme} onRun={()=>{if(!running)void execute('run')}} onVisualize={()=>{if(!running)void execute('visualize')}}/></Suspense></div>
     <details className="program-options">
      <summary>Program options</summary>
      <div className="program-options-grid">
@@ -288,6 +305,8 @@ export default function App(){
     <div className="execution-meta"><span className={`status-pill ${error||inputIssue?'status-error':''}`}>{running&&!pending&&<LoaderCircle size={13} className="spin"/>}<span className="status-dot"/>{status}</span>{pending&&(execution==='run'||step===max)?<code>Line {pending.line} · input</code>:execution==='visualize'&&current?.location&&<code>Line {current.location.line} · {current.location.phase}</code>}</div>
     {error&&<div className="diagnostics service-error" role="alert"><h3>Execution service</h3><p>{error}</p><button className="small-button" onClick={()=>void api('/health').then(h=>{setHealth(h);void execute(execution);}).catch(e=>setError(e.message))}>Try again</button></div>}
     <Output text={playbackOutput(execution,running,atInput,current?.stdout||'',liveOutput)} inputs={echoes.filter(e=>execution==='run'||step>e.stepIndex)}/>
+    {experiment.controls}
+    {playbackReady&&max>=3&&experiment.mode==='guided_prompt'&&<section className="step-explanation" aria-label="Trace exploration tip"><h3>Explore what happens next</h3><p>Use Next step or the arrow keys to follow your program. Watch how the variables and output change as you move through the trace.</p></section>}
     {!stale&&!!Object.keys(generatedFiles).length&&<section className="diagnostics" aria-label="Generated files">
      <h3>Generated files</h3>
      <div className="generated-files">{Object.entries(generatedFiles).map(([name,data])=>{
@@ -317,13 +336,13 @@ export default function App(){
   <section className="playback" aria-label="Execution playback">
    <div className="step-counter"><span>Step</span><strong>{playbackReady?step+1:'—'}<span> / {playbackReady?max+1:'—'}</span></strong></div>
    <div className="playback-buttons">
-    <button disabled={disabled||step===0} onClick={()=>{setPlaying(false);setStep(0)}} aria-label="First step" title="First step (Home / Ctrl + ←)"><SkipBack size={18}/></button>
-    <button disabled={disabled||step===0} onClick={()=>{setPlaying(false);setStep(x=>Math.max(0,x-1))}} aria-label="Previous step" title="Previous step (←)"><ChevronLeft size={22}/></button>
+    <button disabled={disabled||step===0} onClick={e=>visitStep(0,e.isTrusted)} aria-label="First step" title="First step (Home / Ctrl + ←)"><SkipBack size={18}/></button>
+    <button disabled={disabled||step===0} onClick={e=>visitStep(step-1,e.isTrusted)} aria-label="Previous step" title="Previous step (←)"><ChevronLeft size={22}/></button>
     <button className="play-pause" disabled={disabled} aria-label={playing?'Pause playback':'Play execution'} title="Play / pause (Space)" onClick={()=>{if(step===max&&!running)setStep(0);setPlaying(x=>!x)}}>{playing?<Pause size={17} fill="currentColor"/>:<Play size={17} fill="currentColor"/>}</button>
-    <button disabled={disabled||step===max} onClick={()=>{setPlaying(false);setStep(x=>Math.min(max,x+1))}} aria-label="Next step" title="Next step (→)"><ChevronRight size={22}/></button>
-    <button disabled={disabled||step===max} onClick={()=>{setPlaying(false);setStep(max)}} aria-label="Last step" title="Last step (End / Ctrl + →)"><SkipForward size={18}/></button>
+    <button disabled={disabled||step===max} onClick={e=>visitStep(step+1,e.isTrusted)} aria-label="Next step" title="Next step (→)"><ChevronRight size={22}/></button>
+    <button disabled={disabled||step===max} onClick={e=>visitStep(max,e.isTrusted)} aria-label="Last step" title="Last step (End / Ctrl + →)"><SkipForward size={18}/></button>
    </div>
-   <div className="timeline"><input type="range" aria-label="Execution step" aria-valuetext={playbackReady?`Step ${step+1} of ${max+1}`:'Visualize a program to inspect its steps'} min={0} max={playbackReady?max:1} value={playbackReady?step:0} disabled={disabled} onChange={e=>{setPlaying(false);setStep(Number(e.target.value))}}/></div>
+   <div className="timeline"><input type="range" aria-label="Execution step" aria-valuetext={playbackReady?`Step ${step+1} of ${max+1}`:'Visualize a program to inspect its steps'} min={0} max={playbackReady?max:1} value={playbackReady?step:0} disabled={disabled} onChange={e=>visitStep(Number(e.target.value),e.isTrusted)}/></div>
    <div className="speed-control"><label htmlFor="speed">Speed</label><select id="speed" aria-label="Playback speed" value={speed} onChange={e=>setSpeed(Number(e.target.value))}><option value={.5}>0.5×</option><option value={1}>1×</option><option value={2}>2×</option><option value={4}>4×</option></select></div>
   </section>
   <footer className="workspace-footer"><span>Python · Java · C</span><span className="shortcut-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> run <span>·</span> <kbd>←</kbd><kbd>→</kbd> step</span><button onClick={()=>setModal('help')}>Help<ArrowUpRight size={13}/></button></footer>

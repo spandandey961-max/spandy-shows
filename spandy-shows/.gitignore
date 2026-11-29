@@ -6,6 +6,8 @@ __pycache__/
 *.db
 *.db-*
 .env
+.env.local
+.env.*.local
 runtime.local.json
 toolchains/
 test-results/

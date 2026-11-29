@@ -1,0 +1,2423 @@
+{
+  "kind": "SIMULATED ONLY",
+  "batch": "sim-20261129-prompt-v1",
+  "environment": "mKXmNpmmP3RRNTw5jZtsr9",
+  "experiment": 2845,
+  "startedAt": "2026-11-29T10:56:39.839Z",
+  "method": "400 synthetic identities. The same scripted exploration scenarios are applied to both variants, independent of assignment. No human behavior or uplift is inferred.",
+  "variants": {
+    "control": {
+      "exposures": 208,
+      "conversions": 57
+    },
+    "guided_prompt": {
+      "exposures": 192,
+      "conversions": 43
+    }
+  },
+  "acceptedEvents": 500,
+  "deliveries": 400,
+  "participants": [
+    {
+      "id": "sim-20261129-prompt-v1-0000",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0001",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0002",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0003",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0004",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0005",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0006",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0007",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0008",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0009",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0010",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0011",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0012",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0013",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0014",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0015",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0016",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0017",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0018",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0019",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0020",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0021",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0022",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0023",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0024",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0025",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0026",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0027",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0028",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0029",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0030",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0031",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0032",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0033",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0034",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0035",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0036",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0037",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0038",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0039",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0040",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0041",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0042",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0043",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0044",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0045",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0046",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0047",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0048",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0049",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0050",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0051",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0052",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0053",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0054",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0055",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0056",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0057",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0058",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0059",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0060",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0061",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0062",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0063",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0064",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0065",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0066",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0067",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0068",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0069",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0070",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0071",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0072",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0073",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0074",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0075",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0076",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0077",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0078",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0079",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0080",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0081",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0082",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0083",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0084",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0085",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0086",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0087",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0088",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0089",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0090",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0091",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0092",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0093",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0094",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0095",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0096",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0097",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0098",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0099",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0100",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0101",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0102",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0103",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0104",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0105",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0106",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0107",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0108",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0109",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0110",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0111",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0112",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0113",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0114",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0115",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0116",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0117",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0118",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0119",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0120",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0121",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0122",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0123",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0124",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0125",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0126",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0127",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0128",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0129",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0130",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0131",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0132",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0133",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0134",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0135",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0136",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0137",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0138",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0139",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0140",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0141",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0142",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0143",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0144",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0145",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0146",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0147",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0148",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0149",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0150",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0151",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0152",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0153",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0154",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0155",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0156",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0157",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0158",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0159",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0160",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0161",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0162",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0163",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0164",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0165",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0166",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0167",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0168",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0169",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0170",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0171",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0172",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0173",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0174",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0175",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0176",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0177",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0178",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0179",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0180",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0181",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0182",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0183",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0184",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0185",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0186",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0187",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0188",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0189",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0190",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0191",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0192",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0193",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0194",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0195",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0196",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0197",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0198",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0199",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0200",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0201",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0202",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0203",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0204",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0205",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0206",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0207",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0208",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0209",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0210",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0211",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0212",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0213",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0214",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0215",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0216",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0217",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0218",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0219",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0220",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0221",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0222",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0223",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0224",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0225",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0226",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0227",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0228",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0229",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0230",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0231",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0232",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0233",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0234",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0235",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0236",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0237",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0238",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0239",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0240",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0241",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0242",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0243",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0244",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0245",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0246",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0247",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0248",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0249",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0250",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0251",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0252",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0253",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0254",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0255",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0256",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0257",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0258",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0259",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0260",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0261",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0262",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0263",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0264",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0265",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0266",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0267",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0268",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0269",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0270",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0271",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0272",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0273",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0274",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0275",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0276",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0277",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0278",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0279",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0280",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0281",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0282",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0283",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0284",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0285",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0286",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0287",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0288",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0289",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0290",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0291",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0292",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0293",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0294",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0295",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0296",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0297",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0298",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0299",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0300",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0301",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0302",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0303",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0304",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0305",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0306",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0307",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0308",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0309",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0310",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0311",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0312",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0313",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0314",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0315",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0316",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0317",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0318",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0319",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0320",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0321",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0322",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0323",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0324",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0325",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0326",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0327",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0328",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0329",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0330",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0331",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0332",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0333",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0334",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0335",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0336",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0337",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0338",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0339",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0340",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0341",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0342",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0343",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0344",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0345",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0346",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0347",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0348",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0349",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0350",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0351",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0352",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0353",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0354",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0355",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0356",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0357",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0358",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0359",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0360",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0361",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0362",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0363",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0364",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0365",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0366",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0367",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0368",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0369",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0370",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0371",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0372",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0373",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0374",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0375",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0376",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0377",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0378",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0379",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0380",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0381",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0382",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0383",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0384",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0385",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0386",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0387",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0388",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0389",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0390",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0391",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0392",
+      "variant": "guided_prompt",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0393",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0394",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0395",
+      "variant": "guided_prompt",
+      "converted": false,
+      "scenario": 3
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0396",
+      "variant": "control",
+      "converted": true,
+      "scenario": 0
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0397",
+      "variant": "control",
+      "converted": false,
+      "scenario": 1
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0398",
+      "variant": "control",
+      "converted": false,
+      "scenario": 2
+    },
+    {
+      "id": "sim-20261129-prompt-v1-0399",
+      "variant": "control",
+      "converted": false,
+      "scenario": 3
+    }
+  ],
+  "finishedAt": "2026-11-29T10:56:52.450Z"
+}

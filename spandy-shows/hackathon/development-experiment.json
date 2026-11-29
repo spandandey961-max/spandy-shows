@@ -1,0 +1,59 @@
+{
+  "id": 2877,
+  "feature": {
+    "id": 309918,
+    "name": "trace_exploration_prompt",
+    "type": "MULTIVARIATE",
+    "initial_value": "control",
+    "multivariate_options": [
+      {
+        "id": 40269,
+        "uuid": "19ec1ccd-f733-40d3-b95d-89ffb03d46af",
+        "type": "unicode",
+        "integer_value": null,
+        "string_value": "guided_prompt",
+        "boolean_value": null,
+        "default_percentage_allocation": 0,
+        "key": "guided_prompt"
+      }
+    ]
+  },
+  "name": "Original vs trace exploration prompt",
+  "hypothesis": "A short prompt increases the proportion of participants manually visiting three distinct execution steps in traces with at least four steps during the hackathon.",
+  "status": "running",
+  "metrics": [
+    {
+      "id": 3672,
+      "metric": 552,
+      "metric_name": "Trace explored",
+      "aggregation": "occurrence",
+      "direction": "up",
+      "expected_direction": "increase",
+      "created_at": "2026-11-29T10:58:00.163267Z"
+    }
+  ],
+  "experiment_rollout": {
+    "enabled": true,
+    "rollout_percentage": 100,
+    "feature_state_value": {
+      "type": "string",
+      "value": "control"
+    },
+    "multivariate_feature_state_values": [
+      {
+        "multivariate_feature_option": 40269,
+        "percentage_allocation": 50
+      }
+    ],
+    "audience": {
+      "match": "any",
+      "segments": []
+    }
+  },
+  "created_at": "2026-11-29T10:58:00.160381Z",
+  "updated_at": "2026-11-29T10:58:05.737833Z",
+  "started_at": "2026-11-29T10:58:05.733626Z",
+  "ended_at": null,
+  "rollout_decision": null,
+  "rollout_variant": null
+}
