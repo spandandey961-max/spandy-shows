@@ -1,5 +1,7 @@
 ## Toggle Wars — Flagsmith Experimentation (Track 01)
 
+**[Watch the 2:49 demo on YouTube](https://youtu.be/zJAuWfZhu_U).** Submitted to Track 01 on November 29, 2026, at 7:32 PM IST.
+
 **Spandy Shows helps learners inspect real Python, Java and C execution one step at a time.** The compiler, visualizer and branding predate Toggle Wars. Built specifically for this submission: Flagsmith Experimentation integration, the `trace_exploration_prompt` A/B test, anonymous identity/exposure/conversion wiring, a **New Visitor** demo button, offline fallback, and a guarded synthetic traffic script with saved Cloud evidence. [Experiment method and audit](spandy-shows/hackathon/README.md).
 
 **Hypothesis:** showing a short trace exploration prompt increases the proportion of opted-in visitors who complete qualifying manual trace exploration compared with the original Spandy Shows interface. Completion is an early engagement proxy: manually visit at least three distinct execution steps in a trace containing at least four steps, once per execution, with the occurrence metric counting identities that convert at least once. Returning visitors are eligible; this is not restricted to first-time learners. It does not mean reaching the final step or demonstrating comprehension. Autoplay and repeated visits do not qualify.
@@ -57,7 +59,7 @@ node scripts/results-summary.mjs
 node scripts/simulate-traffic.mjs
 ```
 
-The simulation is already complete. Its rerun refusal protects the evidence; inspect the [350-UUID ledger](spandy-shows/hackathon/synthetic-350-traffic.json) and raw results instead of resending visitors. A future batch requires a fresh isolated experiment. See [submission answers](spandy-shows/hackathon/SUBMISSION.md) and [verification record](spandy-shows/hackathon/VERIFICATION.md). A short demo video is still required for submission.
+The simulation is already complete. Its rerun refusal protects the evidence; inspect the [350-UUID ledger](spandy-shows/hackathon/synthetic-350-traffic.json) and raw results instead of resending visitors. A future batch requires a fresh isolated experiment. See [submission answers](spandy-shows/hackathon/SUBMISSION.md) and [verification record](spandy-shows/hackathon/VERIFICATION.md). The demo video is linked above; the Track 01 submission is filed.
 
 # Spandy Shows
 

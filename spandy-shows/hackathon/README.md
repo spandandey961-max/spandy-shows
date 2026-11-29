@@ -76,7 +76,7 @@ The check is read-only and can be repeated; it reuses the existing warehouse ins
 
 ## Submission
 
-Use the [prepared form answers](SUBMISSION.md). The remaining required artifact is the user's under-three-minute demo video. Public hosting and a paid domain are optional; the full compiler is demonstrated locally. The trusted local execution backend is not exposed publicly.
+Use the [prepared form answers](SUBMISSION.md). The [2:49 demo video](https://youtu.be/zJAuWfZhu_U) is published, and the solo Track 01 entry was submitted on November 29, 2026, at 7:32 PM IST. Public hosting and a paid domain are optional; the full compiler is demonstrated locally. The trusted local execution backend is not exposed publicly.
 
 ## Submission demonstration — 350 synthetic UUID visitors
 

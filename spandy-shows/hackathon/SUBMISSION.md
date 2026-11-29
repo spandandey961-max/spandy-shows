@@ -2,7 +2,7 @@
 
 ## Project title
 
-Spandy Shows — Exploring Code, One Step at a Time
+Spandy Shows — Does a Small Prompt Help Learners Explore Code?
 
 ## Track
 
@@ -10,7 +10,7 @@ Spandy Shows — Exploring Code, One Step at a Time
 
 ## Demo video
 
-Required: add your YouTube or Loom link after recording (public or unlisted, under three minutes). No video has been created or uploaded by the agent.
+https://youtu.be/zJAuWfZhu_U — unlisted, 2:49; uploaded by the participant. Synthetic male narration with authentic local app footage and Cloud results.
 
 ## GitHub repository
 
@@ -50,9 +50,9 @@ The public repository contains the source, setup instructions, screenshot, per-i
 
 The CLI and Experimentation API let us configure a flag, keyed variation, occurrence metric and separate simulation environment. A useful improvement would be clearer feedback when an environment already has its managed warehouse, and consistent propagation of failure exit codes through the npm CLI launcher on Windows.
 
-## Remaining action
+## Submission status
 
-Add the video link and review the form before submitting. The project has not been submitted automatically because the required video is still missing.
+Submitted as a solo Track 01 entry on November 29, 2026, at 7:32 PM IST. The event receipt shows SUBMITTED, the demo and repository URLs, experiment answer, uploaded results image, selected Flagsmith capabilities and feedback.
 
 ## Demo preparation
 
