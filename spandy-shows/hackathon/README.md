@@ -75,3 +75,33 @@ The check is read-only and can be repeated; it reuses the existing warehouse ins
 ## Submission
 
 Use the [prepared form answers](SUBMISSION.md). The remaining required artifact is the user's under-three-minute demo video. Public hosting and a paid domain are optional; the full compiler is demonstrated locally. The trusted local execution backend is not exposed publicly.
+
+## Additional synthetic scenario: 350 UUID visitors
+
+This separate scenario was added at the user's request after the original study. It does not replace, pool with or erase the earlier inconclusive 400-identity result. The 35% control and 55% treatment probabilities were specified before this batch; each random UUID's SHA-256 draw determines conversion. The rates describe an artificial scenario, not measured human behavior. Both variants use the same three-distinct-step conversion code.
+
+| Variant | Exposures | Conversions | Rate | Probability of beating the other arm |
+|---|---:|---:|---:|---:|
+| `control` | 178 | 71 | 39.89% | 2.63% |
+| `guided_prompt` | 172 | 89 | 51.74% | 97.37% |
+
+Treatment win probability is directly from Flagsmith; control is its two-arm complement. Relative lift: 29.72%; 95% interval: -0.32% to 59.77%. The interval crosses zero; no rollout decision or real-user winner is claimed. Results timestamp: 2026-11-29T11:40:28.671899Z.
+
+[Open this synthetic experiment](https://app.flagsmith.com/project/56011/environment/LTGfm9SZwbqKowYKif6PPm/experiments/2958). Warehouse 14084 counted all 510 events (350 exposures plus 160 conversions); API status remains `created`, without a status error. Development warehouse 11921 is `connected`. Development experiment 2877 remains running with metric 552, occurrence/up, `trace_explored`, and 50/50 allocation. Production was not modified.
+
+Evidence: [configuration](synthetic-350-config.json), [full synthetic UUID ledger](synthetic-350-traffic.json), [raw results](synthetic-350-results.json). All UUIDs in this ledger were created by the script; none represent real visitors.
+
+```sh
+node scripts/check-experiment.mjs LAfGMmBsNLLw6J94dhjg95 2877
+node scripts/check-experiment.mjs LTGfm9SZwbqKowYKif6PPm 2958
+node scripts/simulate-traffic.mjs
+node scripts/results-summary.mjs
+```
+
+The traffic command deliberately refuses to resend an existing batch. Do not delete its ledger to get a more favorable result. A future study needs a fresh isolated experiment. To refresh results use the summary command with `--refresh` at most once every five minutes; it sends no exposures or conversions.
+
+### Video demo identity and delivery
+
+Each browser creates a local UUID before enrollment; it is transmitted only after joining. `await identify(visitorId)` completes before the experiment flag is requested. The returned experiment value selects the displayed prompt at the eligible trace. Conversion uses the same SDK identity. **New Visitor** flushes/closes the previous client, renews the UUID, clears exploration progress, and reloads flags. Reload retains the renewed UUID. This button intentionally changes the participant denominator, so use the Simulation environment for repeated video demonstrations.
+
+Exposure and conversion are immediately flushed. Visibility/pagehide also flush, event requests use browser `keepalive`, and cleanup drains the SDK with a two-second limit. A browser or network shutdown can still interrupt delivery; offline events are not a durable queue. Local execution remains available when Cloud fails.

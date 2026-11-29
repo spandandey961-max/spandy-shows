@@ -1,0 +1,76 @@
+{
+  "environment": "LTGfm9SZwbqKowYKif6PPm",
+  "metric": {
+    "id": 2733,
+    "name": "Trace explored — synthetic 350",
+    "description": "",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "definition": {
+      "version": 1,
+      "event": "trace_explored"
+    },
+    "experiments": [],
+    "created_at": "2026-11-29T11:37:28.802877Z",
+    "updated_at": "2026-11-29T11:37:28.802889Z"
+  },
+  "experiment": {
+    "id": 2958,
+    "feature": {
+      "id": 309918,
+      "name": "trace_exploration_prompt",
+      "type": "MULTIVARIATE",
+      "initial_value": "control",
+      "multivariate_options": [
+        {
+          "id": 40269,
+          "uuid": "19ec1ccd-f733-40d3-b95d-89ffb03d46af",
+          "type": "unicode",
+          "integer_value": null,
+          "string_value": "guided_prompt",
+          "boolean_value": null,
+          "default_percentage_allocation": 0,
+          "key": "guided_prompt"
+        }
+      ]
+    },
+    "name": "SIMULATED 350: prescribed 35% vs 55%",
+    "hypothesis": "Pipeline demonstration only: script prescribes 35% control and 55% guided_prompt conversion probabilities; no real-user effect inferred.",
+    "status": "running",
+    "metrics": [
+      {
+        "id": 3764,
+        "metric": 2733,
+        "metric_name": "Trace explored — synthetic 350",
+        "aggregation": "occurrence",
+        "direction": "up",
+        "expected_direction": "increase",
+        "created_at": "2026-11-29T11:37:30.246573Z"
+      }
+    ],
+    "experiment_rollout": {
+      "enabled": true,
+      "rollout_percentage": 100,
+      "feature_state_value": {
+        "type": "string",
+        "value": "control"
+      },
+      "multivariate_feature_state_values": [
+        {
+          "multivariate_feature_option": 40269,
+          "percentage_allocation": 50
+        }
+      ],
+      "audience": {
+        "match": "any",
+        "segments": []
+      }
+    },
+    "created_at": "2026-11-29T11:37:30.241573Z",
+    "updated_at": "2026-11-29T11:37:31.346071Z",
+    "started_at": "2026-11-29T11:37:31.333605Z",
+    "ended_at": null,
+    "rollout_decision": null,
+    "rollout_variant": null
+  }
+}

@@ -1,7 +1,7 @@
-export function participantIdentity(storage:Pick<Storage,'getItem'|'setItem'>,create:()=>string){
+export function participantIdentity(storage:Pick<Storage,'getItem'|'setItem'>,create:()=>string,renew=false){
  const key='spandy-experiment-participant-v1';
  const existing=storage.getItem(key);
- if(existing)return existing;
+ if(existing&&!renew)return existing;
  const id=create();storage.setItem(key,id);return id;
 }
 

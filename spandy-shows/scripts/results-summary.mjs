@@ -1,0 +1,15 @@
+import {api} from './check-experiment.mjs';
+import {writeFileSync} from 'node:fs';
+const base='api/v1/environments/LTGfm9SZwbqKowYKif6PPm/experiments/2958/';
+if(process.argv.includes('--refresh'))api(base+'results/refresh/',{});
+const response=api(base+'results/');
+if(!response.results?.payload)throw new Error('Results not ready; wait, then run this read-only command again.');
+if(response.results.last_error_at)throw new Error(JSON.stringify(response.results));
+writeFileSync('hackathon/synthetic-350-results.json',JSON.stringify(response,null,2)+'\n');
+const metric=response.results.payload.metrics.find(metric=>metric.metric_id===2733);
+if(!metric)throw new Error('Expected metric 2733.');
+const chance=metric.inference.guided_prompt.chance_to_win;
+console.log('SIMULATED ONLY — prescribed probabilities, not human behavior.');
+for(const [variant,data] of Object.entries(metric.variants))console.log(JSON.stringify({variant,exposures:data.n,conversions:data.sum,conversionRate:data.sum/data.n,chanceToBeatOther:variant==='guided_prompt'?chance:1-chance}));
+console.log('Control win probability is derived as the two-arm complement.');
+console.log('https://app.flagsmith.com/project/56011/environment/LTGfm9SZwbqKowYKif6PPm/experiments/2958');

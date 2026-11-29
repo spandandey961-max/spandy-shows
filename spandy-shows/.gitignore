@@ -14,3 +14,9 @@ test-results/
 .netlify/
 public/_redirects
 .runtime/
+
+# Local environment credentials; keep only the documented placeholder template.
+.env.*
+
+# Local source packages belong in release assets, outside tracked source.
+*.zip

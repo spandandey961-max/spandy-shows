@@ -1,0 +1,1775 @@
+{
+  "kind": "SIMULATED ONLY",
+  "batch": "synthetic-350-dd8cb9f4-fe78-4b89-bbf2-9552ee9d5dfc",
+  "environment": "LTGfm9SZwbqKowYKif6PPm",
+  "experiment": 2958,
+  "startedAt": "2026-11-29T11:38:44.803Z",
+  "method": "350 UUID synthetic identities. Assumed conversion probabilities: control 0.35 and guided_prompt 0.55. Artificial uplift is prescribed, not measured human behavior. A deterministic hash of each random UUID supplies its probability draw.",
+  "variants": {
+    "control": {
+      "exposures": 178,
+      "conversions": 71
+    },
+    "guided_prompt": {
+      "exposures": 172,
+      "conversions": 89
+    }
+  },
+  "acceptedEvents": 510,
+  "deliveries": 350,
+  "participants": [
+    {
+      "id": "01a94382-e12e-4d40-8553-2d5303b239a0",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "02008b27-97b9-4dc8-9df6-9684943a7c36",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "03e5664a-2bd8-4107-8fea-5190d73ed8bd",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "05affc66-bfa7-492e-99aa-8b38a5a751a2",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "060c70e1-bb7c-4f1f-87b7-5608e9e1ce49",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "06e332a6-22a6-4586-a864-39ee134114dc",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "08cdde20-bf83-47aa-a6bf-53ed0d4c7a9f",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "08f0b6b8-8450-4c6b-8214-4a851fd27617",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "08f7b068-be0b-4dac-82de-71d7c304399c",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "09a09af5-8648-4ef2-9153-71181830766a",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "09f3d98b-29bc-4956-ac85-9a5b24d539ac",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "0a451e6c-6d20-4376-80d8-11ef0497607c",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "0b1e996b-1b9b-4f17-81d1-67c27cc8a36a",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "0b29e665-9b76-4738-886b-efcd317e339f",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "0b67a3b2-4db2-4b44-9551-71f575699b3b",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "0be950e4-e024-414c-bbf2-d00565219e1e",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "0d872be3-c347-46b8-9cb3-6b930058fc4c",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "0df53e21-6d48-4d3d-b9be-74abf9d8915e",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "0dfd8f91-9de1-4189-b50d-f3d2ef238f79",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "0eebe8e7-3b83-449d-8314-41937c199f9f",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "0f3137fe-b887-4107-a4df-d4680c9f83a9",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "1043273e-3b8d-4f0c-8464-6fba214853b1",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "117d8d14-582c-4039-9c62-f96218e9f793",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "11efb53f-602c-4c09-bf45-7801e8c8a468",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "11f6e1ec-06f1-4b8c-8a98-5508ae6d5f2c",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "13164d22-0846-46db-86b7-01cb4df706f5",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "13228407-c935-4258-a30c-e63c3286cf6f",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "13ec155d-e4b3-40e7-9c6b-cdb235e775cf",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "14c684eb-aa3b-42d2-8eb6-5d527e814bf3",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "16b1ce88-e5b3-4a41-bc50-10ede94ae8b6",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "174bb408-c874-4bce-9d86-08b049994500",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "17fa53e0-6eca-4904-9310-23fbdcb8f806",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "180c837d-8a34-40fc-b93c-5b4799c040f1",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "181c83ba-8b13-462a-a1a5-67408de04d34",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "182dbd55-acd1-4d55-9a70-f6a82603eb15",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "19301b7d-dcef-4d92-afcd-ae65b3410120",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "19f84259-6375-4cb8-a940-e2da6bf63b5e",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "19fe9366-e0e2-42a1-9a01-9148491b54be",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "1a43837e-18c6-4aec-aa72-b1a79631f320",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "1a61a0c5-e760-4339-a249-e0bd3dc55805",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "1aa9b836-b635-4a62-8056-bc394d6dd6f2",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "1ae57e43-90dc-4654-ba26-d964345abbcd",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "1af389bc-7619-486f-a8c5-7e13c2cdb4fb",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "1b3ef7ce-8bdc-4ffe-a503-3c94e6d4cc4c",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "1b6c0b62-1827-41bb-89d1-fa6f3bf66935",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "1bdcc86a-2b13-4e49-a629-9c73774282bc",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "1c34197b-bcaf-4441-967d-74ae35643759",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "1cea5005-bac7-4ba5-b7b5-6a43c331d9db",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "1d4a483a-9244-43eb-81d7-b011e448875d",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "1e048ab8-9395-4326-8d4e-29a32b68c771",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "1faffc1d-e636-4147-92af-77af33162e8b",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "20390ab1-cdc6-4056-900b-57a5e2f3524e",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "208e3d3f-578a-4c92-9081-6651df10c17b",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "20ca62fc-61da-4f68-a8ea-938e1046ed98",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "21e4b3f3-1c9c-4867-ab65-7584dbccf783",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "2207d8e4-b280-4f9b-832c-de180c6a4778",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "2221022e-330f-49a6-b54f-f8bd22726cc3",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "22e2a0e9-baf8-407b-9fbe-685392a84c04",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "241ca902-6ff3-4b99-8dbb-5be6f758bfc8",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "244bb50c-5035-4fe8-9bf8-7577b39883ee",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "24bec4a6-9303-4f3b-a950-33c4f09bf94c",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "24ee8386-2404-4813-9442-e9a947867a27",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "2857ab68-26c8-4d46-b802-1c5435bd6ee2",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "2903d646-e3e0-4721-8852-a1ac63b8074f",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "2941faeb-e109-4503-ae0e-8aaa350d6f1d",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "29503fe5-2900-4bf0-8664-06539c2e2f31",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "2aa106a5-f2fa-400a-bc29-75e61e999d80",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "2ac97b4e-bbc4-4b3d-8bd4-a3d1c6c296ae",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "2d1f638c-0cdb-42d8-a9e3-ac96261ed5f4",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "2e411475-87c3-4e9a-b1a2-1de625e9e63c",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "2eb7e864-6d88-4e98-a759-56714dc4febd",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "2f26ffe7-4757-4f0e-9ac2-2594886bcd4e",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "2f86cc53-649c-4306-9cdc-981de43dc4c7",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "2fa9d800-b03b-4058-930a-054caa3d8fc3",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "305f0cea-71fc-41b7-8d63-81b908358c0e",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "3200324f-a052-46d6-907f-87179689cd09",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "330245e3-38b0-4e85-9007-12cf7dc05b70",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "33125bf7-58fc-4c04-bf07-18233a773067",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "358ad1bb-41b8-40ff-87f4-5ee6f33df66e",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "35b391ba-500e-42a5-a4fd-b109b3993fba",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "3676b207-47e8-44ab-ad5a-9e9c6ab0cf69",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "36a01554-3538-49a1-99ea-5abd12755a6f",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "36de20fe-d16d-443c-bec8-d043d4a553a4",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "3785e21d-4075-4d39-832b-d52e65e15a88",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "38804225-0661-4505-9f42-3cabdb1f4c52",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "38ef9231-c982-495e-bc42-86e18fb5f73b",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "3a11329c-d311-4641-ad66-aa6399e02c1c",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "3a19a64b-def3-43e3-a165-df2e50bca812",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "3a9f282b-5e66-4ebd-949a-4cd5ca3a0db6",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "3ab2ce8e-43c0-4ea7-90c3-7c58c13ce2ee",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "3ac57376-a631-4420-9e5a-5ea2238d4130",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "3ca11926-3dfc-4c54-a6c7-b7d96aab5725",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "3d423457-dd99-437c-b27a-f6b171720f1f",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "3e5f2750-5961-4091-bc90-f844dbd282b8",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "3ecab473-5884-4b84-978e-754c05f92293",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "3f4ada6c-11df-470b-841e-21d540d478c2",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "3fe7c27a-4b77-412b-86e2-0295ef4b73a1",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "405ee8b5-7fd6-45da-82f1-028bcd4f56e4",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "406af111-64c8-4f0b-9a95-639061187985",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "40bd87f1-4af4-46b8-8072-eb44cc824ce2",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "415b9e06-16c8-48cc-9586-d88e3b71a0ca",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "41df89ce-4da3-40c6-b4b9-3b67e4a76a80",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "41e8508f-d627-435f-b4f8-b94dfb089f8d",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "4280d642-6bf8-48ff-863d-32b0b8ab8b4f",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "4378a5ad-49ae-4b5b-ab07-74b7f2ec9470",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "43d517e3-c882-4531-b20d-5365f93c5f21",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "443d720f-21a2-4bbb-af83-cf50d8950edb",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "443e2a87-efe9-4a4e-9af9-8bb7b28b69ce",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "45022f87-ee0a-4bf2-8455-c8d733294bfc",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "463ab533-4ac9-405e-af1c-e5bcc39edce9",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "4736dcc3-c319-460a-aa77-744c580033e7",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "48a89ddf-2551-44ed-a800-820b3e80ef90",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "4afcd85b-1683-4e82-9388-3fe16bbef750",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "4c1d38df-b2b6-41ce-8483-3f0b811356bc",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "4c643f5d-6d1d-4f56-b10d-8c3b72f0040e",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "4c80c210-0e0a-4a21-a1e3-0367e8e36a9a",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "4ca4062e-632b-48d3-8552-2898f6bda7e7",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "4d5c7938-ccb8-47de-8244-f4e92ab0ce80",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "4de06a9d-f2f1-457a-a09b-1a32f4546a37",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "4ee3907c-e322-4db0-bfb8-937712a02691",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "4f7222ce-2121-4788-9161-7314dd3a5019",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "50c1bd99-1554-4732-ab69-5f1131528c1c",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "51334e6b-71c9-4902-aed3-126db082d5d8",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "519c9c69-5fb6-4d6a-bfcf-1fd8f704abe9",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "51c48b68-d5af-405f-a8b4-9df739f98dec",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "536168a1-d8a2-4391-b703-72081b0ceb7d",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "539471e9-4a0a-45ac-bc4b-e6abce4425e7",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "541438ed-f50d-4490-969e-de5d66d560ab",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "54a39b92-67d8-4fa9-ae7b-f87d6db9b8d4",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "55a8f124-0e7f-474a-9741-e7d59a11c4a9",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "566b7284-f849-48d4-b1d2-2a4e32f0d13b",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "56b97097-c60e-481c-a676-0dac4fa69d70",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "56dbe01c-f113-4747-9c68-56b82c042ad9",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "577bd3e7-658a-4d95-bff6-9bbab82db9f3",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "57f4d710-d96a-4dd9-a38c-8bfb225d1764",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "58225c65-bd28-493e-b855-83875a51e6bb",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "58798e22-1077-4ad2-a0bf-d740c3245d1b",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "58cddb26-03ea-45d8-b978-eb9f1e0b90ba",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "58e059f2-b317-4f5c-871a-87d718b49a2a",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "59cd4997-9f65-42ee-8028-4d7e260e7e2d",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "59f0081e-40a1-4eb3-9f2a-078aecf30132",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "5a030f79-74e6-4e13-b20e-31857dd0a9f2",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "5cd89a38-2957-4d9a-8d01-dc37dcf54574",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "5e7a64ac-5e18-415c-8aa1-83c372766cbd",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "610d178c-ae4e-4753-90f3-008a6c609f85",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "6209335f-4261-44b2-9b85-18523eb30e5d",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "626902df-ed9e-45ad-9b4b-84fbba3a61a6",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "63e4cad2-41b8-430a-96a3-047fa3497c01",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "6422353b-0a37-41d4-803b-70459952dfa6",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "64a82813-f6be-439d-b8ca-88ea47da3e90",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "64a9a511-2457-411e-9f3d-c418cab3b25f",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "64fa2344-7b76-4671-9621-67ee6a940202",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "65285cf6-3435-4068-9289-8e4c00a32be1",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "663ef8de-911f-4501-acf5-538098b15783",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "67228c48-1c45-4519-96f6-64c8853e2d52",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "67280cb4-0eb1-4bd4-abef-d2de3829b293",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "67dab7ee-5555-4dc9-9ec6-89463bd1988f",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "68a81d6b-5abe-4a09-937f-35d22d8d1116",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "690f8c4c-ee8c-4983-b4f5-d26015613d7a",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "6919444c-a28f-4400-82ab-186b4e5eb530",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "6980fe6f-10cd-47e2-abc6-c35653dcb7f7",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "69ddb152-083f-4dbe-9492-3830fcce8e25",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "6ae7d75c-e718-4645-ace0-d7ada6d4b580",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "6b6f21eb-57c9-4ff6-8253-e6323dd5db02",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "6cfbd229-7e0d-43a5-913c-cdba8d2d7ce4",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "6d3b6830-72a5-4469-88b6-377dc83403bc",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "6defbdba-4fb8-46f5-9121-7ec69a71147f",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "6e8a22ef-7f8d-4ee2-91d5-56320aa6db20",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "6eef7806-d3f6-4813-ba73-f758f97a399b",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "6ef9ce61-c713-4237-a4b3-7095ffa8417c",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "6f520534-4c48-4e4c-8bb8-4eddbacb02ec",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "6f8325c4-f1b0-432a-a336-55f563932b7b",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "7021f00a-cbcc-47fc-95a1-ed175f49a6aa",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "70c5a6eb-6755-4ecb-94ae-518dbe521c1c",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "722c554c-b674-4d9e-91b8-f2b57c9ac5ef",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "73039999-9c67-4c8d-9b15-e69a6bf4216f",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "73878e1f-da22-4411-a421-c0f1191e7424",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "742be829-60cb-4d77-91c7-2da0aaef682b",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "74aceb2f-39ba-4f8c-b645-e7f09df5b38b",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "74bced8c-bee9-45aa-9567-4f3eadda7ffe",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "765fd5bb-15e6-43b3-9fe2-53e335fdc696",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "7716b728-3b8d-45ff-9b61-2626af5b195f",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "794d3c98-8bf8-4ca4-9c0a-88e0580ae21f",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "79833a97-9871-4a95-b34d-751291cec5c2",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "7a71c32f-f5be-4c2a-b0ec-6e31ed15b253",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "7a9f8534-ea9c-4142-93bb-9ed3d7d81299",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "7afdde69-b4da-4988-99f6-a76af08630cb",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "7b1f5cb8-8eea-4d6d-a7cb-803c3f83d648",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "7b3eadf2-4b1a-4882-85dc-aa0d206bab59",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "7bcaf8f9-1b52-40eb-9088-2935c625a3d9",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "80f094d7-a134-4263-9b0d-b61768e67a87",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "82fb8f48-5065-4547-81cc-0060732739f6",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "83d1231d-c68d-4d23-8e80-91dedc57fcc9",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "8439562f-f196-43de-8b12-dbfa7b813768",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "84f3e79d-d375-4f93-8211-74770f0cdd82",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "85a01342-7af9-42bf-a093-f18bae6e310f",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "85a30f41-6672-495a-a25e-feb7932c3285",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "86468725-e790-411b-aa67-ddc9e264e823",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "864b13e2-24ba-4d6b-a59c-6ecdbcd0b844",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "87351e09-1663-4e98-9571-e239828f0f6c",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "87e8dddc-1cc6-49f3-95c7-c8c0c316e5f5",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "87fb1772-9cd1-4cd1-bce4-a792c8e09e48",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "8a8b1bf8-7d26-43dc-99f4-0ea065275886",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "8a9825ac-d153-4fec-8589-d0680cb12fb7",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "8adf215e-7fcc-48f5-8fc8-2bfd3d57d62c",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "8b13644f-a682-4f08-8587-7169109aeb59",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "8b4ffa3f-af41-4778-a5a4-a2bec4393cc0",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "8b7beb4c-54de-45df-b5d5-e6c09e34e736",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "8bc33035-1cff-48b9-8988-69dd687129d5",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "8bc88248-2a8e-4f5b-8065-13ee0d9c8e92",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "8c6bcb2b-44b7-4bd4-813a-55576fda4483",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "8ca6a0cd-03f5-4c7f-83de-59e81f7b90d7",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "8cd4c08e-f662-4da1-beeb-db34df8d93f3",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "8e728439-4423-4684-b620-a9b1d291c0a4",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "8ec45ad5-b449-4aaa-a49d-c706f625b047",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "8ee2810e-3f06-4db4-81df-0444546d1316",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "8ee43823-2e46-4e15-b71d-bb1abc29d3a4",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "8f231cbc-43bc-4291-8143-8bebb3161f67",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "8ffdaedb-2d43-4102-8786-8cfc10e2c749",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "90a66c56-11ad-4d0f-8918-3759068330bd",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "90dfce81-f4a6-455d-a37e-c88e0f294719",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "917e9f3a-f992-4a16-8523-e3fed1f7beed",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "92385246-ad76-4f0c-8569-770b04a6b850",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "9264c240-a06e-4070-adb5-94decf0d2e1e",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "92e80355-a15d-4122-a02e-3a2edcc237b4",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "930d3edc-c810-45b2-a69b-00cc97e74c14",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "9342d1cd-985f-48eb-8b63-dbb2ebfec864",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "94df427e-d55e-4133-8ec3-68924dc74b35",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "95cad646-e97c-45de-8529-d5c916f0524c",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "9617bb08-2095-45fb-b8ac-99f9cb4f2a81",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "9625852a-062a-4047-aa54-bb53a0a71cf2",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "967f1ad3-5da4-41a2-99ef-4c404697d602",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "969976d7-9d1f-4463-b240-3e7252d5f62e",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "97f84148-2390-421d-b1e3-7f7f6d7bfdb9",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "982628ec-14cc-4ff9-80dd-c1f7b4ee143a",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "98de270a-b22c-4c98-be30-fea01e6c120b",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "98e5111a-6b89-4f09-8901-0802c06b50d5",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "9aa33d92-caeb-448f-b815-caf57d2ddd8a",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "9be74f7d-16ed-4c3b-aa95-1c1b64b37176",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "9c0f90cb-e51d-4e13-8097-9896b869424f",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "9d7009dc-2ffc-4a4c-bcbe-e7bc8222a9f3",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "9dae5173-75e3-494f-9cf5-d06d763b8560",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "9f4ffa5f-e6a3-474b-80a5-4a3d8dbf462b",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "9ff90307-a1a3-47ab-83e4-6513d1387084",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "a16595dd-5953-4b9f-ac8c-d66f93bb2c30",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "a23d95c5-59ed-4602-8c20-3c59a0400b5f",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "a24bd615-c91d-4020-a5f3-5c0df2cbe398",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "a27e777e-a773-4ee6-b007-d30026b7b8ca",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "a3769d3a-d8c5-4244-9ad6-7b3a4488b269",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "a4f05b06-b45d-4480-8ae5-e7477eec5a63",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "a51370c0-25f0-407f-b48d-87e28280c18e",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "a58adfe2-f24e-4740-96ad-41ab662aae8b",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "a74a0619-6fd2-49ca-9ca6-a4990226f7d3",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "a7e87fa8-cb67-4390-a2aa-324f2472b12c",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "a8f81332-73ed-4d91-b802-5647437a3aae",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "a9099557-8aa4-403c-b5da-e61ff4aa74c9",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "a9f3c512-0f64-450e-9ce1-4206fcff44ce",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "ab61959c-c110-4743-b768-dca56f5cd0c1",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "ab8f0b00-f721-4d24-b7a8-6f6ce5543835",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "abb3eb53-3d98-4551-a17f-781bf0b0509f",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "ac441c93-a647-4516-94ff-5b9ad92f2660",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "ac59ba85-69d0-4cfd-95d6-2a748048a1ec",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "ad85d1d6-db7f-45d6-84eb-4014f8a70c96",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "b04b54ce-953a-4ff3-a718-ca3eb769225a",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "b19977c9-3846-4c92-b5d0-7135e7628543",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "b1ae8ae8-03d4-408a-9afc-aab97f563637",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "b1baeea3-b43b-431b-9a5c-4434bb0318ff",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "b1f2a2e2-c082-41bf-855f-59c819e79cde",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "b4ec3bf2-2887-4141-9d94-e7f5d55d99ee",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "b5a3ba8f-c226-46ca-9208-7c03edde3ccd",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "b6be2e13-a672-4d08-a02f-b6f2df87fa8f",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "b7c50eee-1e4d-4be7-92a8-49849bf7f1c6",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "b935bc1e-4069-4f50-b9ae-cbf31097607a",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "b9e1797f-8924-4d81-ae83-3f195cff3b02",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "bb04d0d5-a8f5-41f1-8cda-548d76204ca0",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "bbf21efb-4fc2-42b6-8a77-b89255d3e6e5",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "bc6ad719-418e-4c0d-a9d8-13e7c44be836",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "bcffd7d0-dfbc-447b-aa3e-cafdbb87367c",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "bfeec750-8c5f-4ac0-9b2e-5e8c17798fae",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "c0499e0b-d154-47d5-8824-76853d6cc363",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "c113fe77-7fc6-415d-9004-781946a698a4",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "c2747b84-2959-4a22-9484-3036acb026a4",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "c4e85af6-0e6a-406b-a465-fc7d075651e5",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "c57154f0-ceee-40b3-b8fe-67fb61598ffb",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "c5af0f1d-3580-4851-8eaf-3d41bd2ba8bd",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "c5d4dcad-1dce-4028-ae22-0b0da3900da4",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "c6e83494-2734-4d8f-b867-5c6c5a7585c6",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "c8ddbd56-1763-4a20-83a5-fa710542c854",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "c928f212-9f30-42e5-aabc-7c725325d78a",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "c938078a-1c97-4da3-a765-a14ee2ced5b9",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "cbdee8a5-ad19-4add-b2f1-31be09f23cd8",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "ccbbff37-c99f-47db-aec0-2df8542f2697",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "cd55c488-4683-46bd-9415-717583c354da",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "cd82c1bc-9f4f-4a35-a4b3-2560b40c0268",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "cd8bef67-4caf-4ccb-ba45-6d422b4d6ce9",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "ceac3e99-2d45-4d7f-a64f-0008eeea3f3c",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "cf4d0fdf-09fb-4636-bc77-90ec273299d9",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "d19c8217-1476-4d0d-b822-e07c5fe86e79",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "d3496d3b-2e54-4af1-9072-b5cca112dba3",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "d3f60f1b-58b1-477e-9c28-61726cc075f2",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "d4f5ddd6-50ee-4cb0-a3f1-d349dc578424",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "d662d23d-5838-43f2-b1a1-b76b67660ecf",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "d6768975-c2b8-40c1-a169-73a3a98f2309",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "d7f637f0-16e7-42b7-9ba4-991859503547",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "d7fe6116-d432-49dc-8807-8b0b0ba91f93",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "d8026807-385a-44d4-878f-71d71ebac34a",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "d99b79e8-3eb2-4811-8c17-de161692fd31",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "dae79014-54fc-444a-898b-8d129a6728b0",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "dcceb650-25a5-4607-812c-7b902dcf4a84",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "ddfbd586-ab69-4656-9aed-b07c95f2ed02",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "de12341c-f131-4a9b-a10d-c87d6b6b4b57",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "ded2c526-5a56-4d8c-add8-ffe259a05df9",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "dfadeffd-a744-4ff5-8fd3-914f7ff318b8",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "dfd4ada5-ba22-4b19-a9a4-8f31365d2d4b",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "e193729a-3341-4b38-9ec6-f844ae09257d",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "e1ad0fa5-f7aa-45e6-b134-1c776c86a10d",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "e2045e97-9aeb-42c8-8769-6f5c3c96bf10",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "e2ea2343-47c4-44e6-a208-67247517aeb9",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "e4da0558-d116-406f-a9a3-3616b705e604",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "e4de9a62-b2d5-4e8a-8c86-2b576347d6d7",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "e4f109b0-a303-4921-b413-48deb5276645",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "e5f1ce0f-f45e-4b4c-a529-fc202cc1641f",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "e6173ecd-5975-49f0-8342-f8c5bbeab277",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "e661e107-d646-470e-aaae-b3889c1c8943",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "e69e0444-0351-4e2c-9cdd-2cfa30d947b3",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "e754d6c4-d0f8-4ab1-9afe-5c6dd0464652",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "e8cf25c4-446b-4afd-bf96-7d96a744f6b7",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "e8d4a64e-59e7-4449-8cd8-58a66125c9f5",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "e8f111a0-7b3b-47fd-a3d8-495c5a918e82",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "e960e9d5-f6a6-43b8-82d6-40566bedfdae",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "ea0d215f-0840-42e6-adac-d37b16679214",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "ed90da63-4577-4c00-8c63-582a6d4c69ad",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "edecac13-3fe1-487d-aaea-5db173adfaf3",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "ee99902a-2e0d-4dbe-bcd2-f722791bbe57",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "eff16b13-c688-498c-8b4d-7ff9441c63af",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "f0c70b6f-e923-4fb6-82c3-12318ad04c30",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "f3549e88-6364-4279-8186-9bd90803ca39",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "f4a80a66-9ac2-43a0-b230-dcb6287641cd",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "f4eaa065-c349-4ef8-b0db-9efee79fbfe6",
+      "variant": "guided_prompt",
+      "converted": false
+    },
+    {
+      "id": "f5240d23-ee37-4897-96d8-7377c637424b",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "f5b34650-4a06-48f0-a897-05ed32ae484b",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "f63010e2-f5e0-49f6-a078-dbd549322676",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "f679c5de-06f7-4c03-adcf-ffe9f182b44f",
+      "variant": "control",
+      "converted": true
+    },
+    {
+      "id": "f8a0491a-f36f-41bb-a90e-76dfdcad4c3f",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "f97ec368-e544-4eb5-97ff-6d23237bf760",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "fa383d72-6f73-42ee-adf5-cf05dcc8fda3",
+      "variant": "guided_prompt",
+      "converted": true
+    },
+    {
+      "id": "fc7b3f11-5a16-42d0-9f06-a855c379c195",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "fd1f80a1-2fbf-48ec-aba0-59ff9799b540",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "fe430dd6-ac15-4e44-9103-ca88bfd9358c",
+      "variant": "control",
+      "converted": false
+    },
+    {
+      "id": "fec8413b-26d9-46ef-beed-d1131a305a6a",
+      "variant": "control",
+      "converted": false
+    }
+  ],
+  "failures": [],
+  "status": "complete",
+  "finishedAt": "2026-11-29T11:38:58.351Z"
+}

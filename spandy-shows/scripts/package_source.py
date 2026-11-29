@@ -12,7 +12,7 @@ ROOT_FILES = (
     'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'tsconfig.json', 'vite.config.ts',
     'index.html', 'requirements.txt', 'requirements.lock.txt', 'toolchains.lock.json',
     'Dockerfile', 'Dockerfile.worker', 'compose.yaml', 'netlify.toml',
-    'launch.ps1', 'launch.sh', '.gitignore', '.dockerignore', '.env.example',
+    'launch.ps1', 'launch.sh', '.gitignore', '.dockerignore', 'compose.env.example',
 )
 SKIP_DIRECTORIES = {'__pycache__', 'node_modules', '.pytest_cache', '.git', 'test-results'}
 

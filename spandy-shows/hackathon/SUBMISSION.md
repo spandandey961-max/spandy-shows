@@ -49,3 +49,7 @@ The CLI and Experimentation API let us configure a flag, keyed variation, occurr
 ## Remaining action
 
 Add the video link and review the form before submitting. The project has not been submitted automatically because the required video is still missing.
+
+## Additional synthetic scenario disclosure
+
+A later, separately isolated 350-UUID scenario uses explicitly prescribed 35%/55% conversion probabilities. It produced control 71/178 (39.89%) and prompt 89/172 (51.74%); all 510 events arrived. Flagsmith reports 97.37% chance to beat control, relative lift 29.72%, and a 95% interval from -0.32% to +59.77%. This is an instrumentation demonstration with artificial rates, not human engagement evidence. It does not replace the earlier inconclusive study. See the additional scenario in the experiment README and use a clearly labeled SIMULATED screenshot.

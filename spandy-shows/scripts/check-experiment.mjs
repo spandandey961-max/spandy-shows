@@ -8,7 +8,8 @@ const cli=process.env.FLAGSMITH_CLI || (process.platform==='win32'&&existsSync(w
 export function api(path,body){
  const args=['api',path,'--no-input'];
  if(body!==undefined)args.push('--input','-');
- return JSON.parse(execFileSync(cli,args,{encoding:'utf8',input:body===undefined?undefined:JSON.stringify(body),stdio:['pipe','pipe','pipe']}));
+ const output=execFileSync(cli,args,{encoding:'utf8',input:body===undefined?undefined:JSON.stringify(body),stdio:['pipe','pipe','pipe']}).trim();
+ return output?JSON.parse(output):null;
 }
 export function checkExperiment(environment,experiment){
  const base=`api/v1/environments/${environment}/`;
@@ -19,8 +20,14 @@ export function checkExperiment(environment,experiment){
  const details=api(base+`experiments/${experiment}/`);
  if(details.status!=='running')throw new Error(`Experiment ${experiment} is ${details.status}, expected running.`);
  if(details.feature.name!=='trace_exploration_prompt')throw new Error('Unexpected experiment flag.');
+ const option=details.feature.multivariate_options.find(option=>option.key==='guided_prompt'&&option.string_value==='guided_prompt');
+ if(!option)throw new Error('Treatment variation must have key guided_prompt.');
+ const linked=details.metrics.find(metric=>metric.aggregation==='occurrence'&&metric.direction==='up');
+ if(!linked)throw new Error('Missing linked occurrence/up metric.');
+ const metric=api(base+`experiment-metrics/${linked.metric}/`);
+ if(metric.definition.event!=='trace_explored')throw new Error('Conversion metric event must be trace_explored.');
  const rollout=details.experiment_rollout;
- if(rollout.rollout_percentage!==100||rollout.multivariate_feature_state_values.length!==1||rollout.multivariate_feature_state_values[0].percentage_allocation!==50)throw new Error('Expected 100% rollout with a 50/50 split.');
+ if(!rollout.enabled||rollout.feature_state_value.value!=='control'||rollout.multivariate_feature_state_values[0]?.multivariate_feature_option!==option.id||rollout.rollout_percentage!==100||rollout.multivariate_feature_state_values.length!==1||rollout.multivariate_feature_state_values[0].percentage_allocation!==50)throw new Error('Expected 100% rollout with a 50/50 split.');
  return {environment,experiment,status:details.status,warehouseId:warehouse.id,warehouseStatus:warehouse.status,eventsReceived:warehouse.total_events_received,allocation:'50/50'};
 }
 if(process.argv[1]?.endsWith('check-experiment.mjs')){

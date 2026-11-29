@@ -1,9 +1,65 @@
+## Toggle Wars — Flagsmith Experimentation (Track 01)
+
+**Spandy Shows helps learners inspect real Python, Java and C execution one step at a time.** The compiler, visualizer and branding predate Toggle Wars. Built specifically for this submission: Flagsmith Experimentation integration, the `trace_exploration_prompt` A/B test, anonymous identity/exposure/conversion wiring, a **New Visitor** demo button, offline fallback, and a guarded synthetic traffic script with saved Cloud evidence. [Experiment method and audit](hackathon/README.md).
+
+**Hypothesis:** showing a short trace exploration prompt increases first-time trace exploration completions compared with the original Spandy Shows interface. Completion is an early engagement proxy: manually visit at least three distinct execution steps in a trace containing at least four steps, once per execution. It does not mean reaching the final step or demonstrating comprehension. Autoplay and repeated visits do not qualify.
+
+**Flagsmith setup:** Spandy Labs → Spandy Shows → **Development**, experiment 2877, 100% eligible enrollment split **50/50**. Flag `trace_exploration_prompt` serves `control` (original UI) or `guided_prompt` (the same UI plus a short exploration prompt). Primary metric **Trace explored**, aggregation **occurrence**, direction **up**, event **`trace_explored`**. Every browser keeps a local anonymous UUID; `await identify(visitorId)` completes before `getExperimentFlag` records exposure, and conversion uses the same SDK identity. Participation is optional. With no key, no consent or unavailable Flagsmith, the original local app remains usable. **Flagsmith Production is untouched.**
+
+### Verified synthetic results — 29 November 2026
+
+**350 simulated users / 510 delivered events** (350 exposures + 160 conversions), all counted by the separate synthetic warehouse:
+
+| Variant | Conversions / exposures | Conversion rate |
+|---|---:|---:|
+| Original (`control`) | **71/178** | **39.89%** |
+| Exploration prompt (`guided_prompt`) | **89/172** | **51.74%** |
+
+Flagsmith reports **97.37% Bayesian probability of beating control**, relative lift **29.72%**, and a 95% interval of **−0.32% to +59.77%**. The interval includes zero. The dashboard rounds probability to 97%; the precise value is in the [raw Cloud result](hackathon/synthetic-350-results.json).
+
+**Transparency:** these conversion rates came from scripted/synthetic traffic to validate the full Flagsmith Experimentation pipeline within the four-day hackathon window (November 26–29). The script prescribes 35% control and 55% prompt conversion probabilities. This demonstrates assignment, exposure, conversion, delivery and analysis; it is **not real-user proof** of engagement or learning improvement. [Track 01 explicitly permits simulated traffic](https://www.wemakedevs.org/hackathons/flagsmith#tracks). We retained the earlier independent inconclusive test in the evidence and made no Production rollout decision.
+
+[View synthetic experiment 2958](https://app.flagsmith.com/project/56011/environment/LTGfm9SZwbqKowYKif6PPm/experiments/2958) (Flagsmith account access required). Development's separate results do not include this scripted traffic.
+
+![Flagsmith synthetic experiment 2958: 350 users, 178/172 exposures and 39.9%/51.7% conversion rates](../docs/flagsmith-results.png)
+
+*SIMULATED results captured directly from Flagsmith Cloud. The dashboard's suggested rollout concerns this artificial scenario; it is not evidence for a real-user rollout.*
+
+### Quick start and verification (Windows PowerShell)
+
+Requirements: Python 3.12, Node 24+, pnpm, and internet for optional Flagsmith Cloud. From the repository root:
+
+```powershell
+cd spandy-shows
+python scripts/fetch_toolchains.py
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
+pnpm install --frozen-lockfile
+# Public Development client-side key only; this local file is ignored by Git.
+Set-Content .env.local 'VITE_FLAGSMITH_ENVIRONMENT_KEY=LAfGMmBsNLLw6J94dhjg95'
+pnpm run build
+.\launch.ps1 -TrustedLocal
+```
+
+Open http://127.0.0.1:8000/, click **Join experiment**, then **Visualize** and manually visit three distinct steps. Trusted local execution is for your own code. **New Visitor** renews the UUID and reloads flags; assignment may repeat. For repeated video demonstrations, build using the Simulation key `LTGfm9SZwbqKowYKif6PPm` instead of the Development key so demo identities remain separate from real participants.
+
+In another terminal, from `spandy-shows`:
+
+```powershell
+pnpm run build
+node --experimental-strip-types --test tests/*.test.ts tests/netlify.test.mjs
+.\.venv\Scripts\python.exe -m pytest tests/test_python.py tests/test_checkpoint.py tests/test_api.py tests/test_interactive.py -q
+# CLI v2+; sign in locally. Never put CLI credentials into this repo.
+flagsmith login
+node scripts/check-experiment.mjs LAfGMmBsNLLw6J94dhjg95 2877
+node scripts/results-summary.mjs
+# Sends traffic only to synthetic experiment 2958; refuses to resend this completed batch.
+node scripts/simulate-traffic.mjs
+```
+
+The simulation is already complete. Its rerun refusal protects the evidence; inspect the [350-UUID ledger](hackathon/synthetic-350-traffic.json) and raw results instead of resending visitors. A future batch requires a fresh isolated experiment. See [submission answers](hackathon/SUBMISSION.md) and [verification record](hackathon/VERIFICATION.md). A short demo video is still required for submission.
+
 # Spandy Shows
-
-## Toggle Wars — Track 1 submission
-
-The hackathon branch preserves the original Spandy Shows visualizer and tests an optional exploration prompt with Flagsmith. [Experiment, setup and honest simulated results](hackathon/README.md).
-
 
 Current source edition **1.3.0-preview.7**, prepared 23 November 2026. Publisher **Spandan**.
 
@@ -69,7 +125,7 @@ For development, run FastAPI on port 8000 and `pnpm dev` in a separate terminal.
 
 Docker Engine or Docker Desktop is required. This path was packaged but could not be run on the build computer, which has no Docker runtime. It is **not a public production security boundary**.
 
-1. Copy `.env.example` to `.env`, set a local database password and `SPANDY_JOB_HOST_ROOT` to an absolute existing directory on the Docker host.
+1. Copy `compose.env.example` to `.env`, set a local database password and `SPANDY_JOB_HOST_ROOT` to an absolute existing directory on the Docker host.
 2. `docker compose --profile build build worker-image`
 3. `docker compose up --build api postgres`
 4. Open http://127.0.0.1:8000/.

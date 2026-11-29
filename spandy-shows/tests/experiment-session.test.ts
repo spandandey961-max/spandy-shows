@@ -7,6 +7,8 @@ test('participant identity survives a reload without creating another identifier
  const storage={getItem:(key:string)=>values.get(key)||null,setItem:(key:string,value:string)=>{values.set(key,value)}};
  assert.equal(participantIdentity(storage,()=> 'participant-1'),'participant-1');
  assert.equal(participantIdentity(storage,()=>{throw new Error('must reuse stored identity')}),'participant-1');
+ assert.equal(participantIdentity(storage,()=> 'participant-2',true),'participant-2');
+ assert.equal(participantIdentity(storage,()=>{throw new Error('must reuse new identity')}),'participant-2');
 });
 test('exploration requires enrollment and three distinct steps, once per execution',()=>{
  const session=new ExplorationSession();let events=0;const send=()=>{events++};

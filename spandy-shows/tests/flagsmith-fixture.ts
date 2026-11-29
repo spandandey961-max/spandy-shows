@@ -9,6 +9,7 @@ export function createFlagsmithInstance(){
  }
  const flag={enabled:true,value:mode,experiment:{inExperiment:true,id:1}};
  return {
+  async identify(id:string){record('identity: '+id);},
   async init(){if(mode==='unavailable')throw new Error('QA: Flagsmith offline');},
   hasFeature(){return true;},getValue(){return mode;},
   getExperimentFlag(){record('exposure: '+mode);return flag;},
