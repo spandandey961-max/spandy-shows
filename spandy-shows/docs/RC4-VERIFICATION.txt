@@ -1,0 +1,48 @@
+Spandy Shows 1.4.0 RC4 — Output scrolling and desktop zoom
+Verified 5 December 2026 on this Windows x64 device.
+
+CHANGES
+src/styles.css: one unified expanding Output policy in Run and Visualize.
+No max-height or inner overflow scrolling on the console. Long lines wrap.
+The desktop right panel owns vertical scrolling; narrow stacked layouts retain
+the existing outer workspace scroll. Empty consoles collapse to 8px padding.
+Explanation, memory and files retain their existing order below Output.
+
+desktop/main.cjs: explicit View menu zoom controls and a main-process input
+handler for Ctrl/Cmd with =, +, -, _, 0 and numpad Add/Subtract/0. Zoom is rounded,
+clamped to 0.75–2.0 and immediately persisted using existing window settings.
+Handled keys prevent default before editor or menu processing, avoiding double
+zoom. Unrelated typing, keyUp, Alt combinations and composition are untouched.
+tests/desktop-zoom.test.ts covers key variants, bounds, persistence calls and
+ignored input. Root and desktop package versions identify this as RC4; the app
+name remains Spandy Shows and publisher metadata remains Spandan.
+
+RESULTS
+- All 44 frontend/desktop tests passed. Production TypeScript/Vite build passed.
+- A new C matrix/linked-list/file fixture printed 22 output lines. In both Run
+  and Visualize the browser reported console height=scrollHeight=554px and
+  overflow-y=visible. All 22 lines remained in the output. The enclosing panel
+  used overflow-y=auto. Completion, object memory and c_report.txt followed in
+  that order. The original referenced 22-line program was not supplied here;
+  the check used a new fixture covering the same operations.
+- No-output Python math in Visualize produced an empty console with min-height
+  0px, top padding 0px, bottom padding 8px and total height 8px.
+- Native RC4 window: Ctrl+= with editor focus saved 1.1 exactly once. Subsequent
+  normal minus, shifted plus and numpad +/- saved the expected factors. Ctrl+0
+  and numpad 0 reset to 1. An automation connection reset interrupted the first
+  numpad-0 attempt; the separate retest succeeded.
+- Clean exit through File > Exit, then relaunch with the same isolated profile:
+  saved 1.1 was restored; the next single zoom-in saved 1.2. New window identity
+  and repeated Editor loaded/Workspace ready log entries confirmed restart.
+- Installer completed with exit 0. 111 installed app/runtime files matched the
+  tested desktop stage by SHA-256.
+
+The backend was not changed in RC4; its full RC3 suite had 318 passes plus two
+subtests and one Linux-specific skip. That full suite was not rerun for this
+CSS/desktop-only update. Existing editor bundle-size warning remains.
+The installer is unsigned. Clean-machine Windows, actual MSIX certification,
+all physical display/DPI combinations and other operating systems remain
+unverified. No Microsoft Store submission or GitHub repository was modified.
+
+Electron's documented hook semantics:
+https://www.electronjs.org/docs/latest/api/web-contents/#event-before-input-event

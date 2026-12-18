@@ -1,0 +1,6 @@
+Studio 1.4.0-studio.2 cleanup
+Modified: src/App.tsx, src/Diagram.tsx, src/Editor.tsx, src/styles.css, package.json, desktop/package.json, README.md, desktop/README-DESKTOP.txt.
+Removed: src/TestCases.tsx, src/exportDiagram.ts.
+Added: scripts/verify_cleanup_ui.mjs, scripts/verify_cleanup_scale.mjs, docs/STUDIO-2-VERIFICATION.md, docs/STUDIO-2-CHANGES.txt.
+Marked docs/STUDIO-VERIFICATION.md as historical.
+No compiler, runtime tracer, user storage or file-handling engine changes. No MSIX built or Store submission made.

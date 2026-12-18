@@ -1,0 +1,98 @@
+Spandy Shows 1.4.0 release candidate 1
+Verified 4–5 December 2026 on this Windows x64 device
+
+DELIVERABLE
+Spandy-Shows-1.4.0-rc.1-Setup-Windows-x64.exe
+Installer/company metadata: Spandan. App name remains Spandy Shows.
+This is a test release, not an assertion of Microsoft Store certification.
+The existing published app and its Store submission were not modified.
+
+CHANGES
+- Independent Python, Java, C and C++ editor drafts, including preset input,
+  arguments, uploaded files, title, saved-program identity and C++ standard.
+- Legacy single-draft migration; per-language editor models keep undo history
+  during tab switching. Examples language browsing no longer replaces code.
+- Streaming native compile-cache hashing removes the 4 MiB expansion rejection.
+  Only the actual compilation sources are preprocessed, with time-dependent
+  macros and external assembler includes still handled conservatively.
+- C++ now reuses the fingerprint-verified prebuilt C capture helper.
+- Missing frontend builds are rejected before desktop/MSIX packaging.
+- Terminal trace reset preserves the original worker error after partial steps.
+- Windows native policy failures return a terminal, actionable diagnostic in
+  Run and GDB Visualize instead of waiting for an execution event indefinitely.
+- Session authentication is injected in the main process only, not passed to
+  renderer command lines. Desktop/backend logs rotate with bounded output.
+- Runtime packaging omits development source/tests/dependencies, retains the
+  runtime service and notices, and resolves the MSIX data-folder location.
+- Plain relative user filenames work in fresh per-run file directories across
+  all four languages; internal IPC files remain separate.
+- Bounded generated files persist to Documents\Spandy Shows\Files in separate
+  run folders, with text previews, line numbers, whitespace display and actions.
+- Supported C stdio calls expose FILE metadata (name, mode, cursor, open/closed,
+  last operation). C/C++ replay attaches bounded disk-visible file snapshots.
+  No forced user-stream flushing or fabricated private-buffer contents.
+
+VERIFICATION
+- 169 backend tests passed, 2 subtests passed, 445.82 seconds.
+  Includes C++ execution/debugging, STL/DSA, input/EOF, standards, cache,
+  files, native engine regressions, API/library and Store mapping tests.
+- 34 frontend tests passed; production TypeScript/Vite build passed twice.
+- Separate packaged-runtime matrix check: 16/16 passed (4 languages, Run and
+  Visualize, twice each). A[i][k]*B[k][j] accumulated to the expected value 50.
+- Installed-runtime matrix check: the same 16/16 passed after actual silent
+  installation into an isolated folder, with no shortcuts/registry integration.
+- Restricted-PATH installed check: another 16/16 passed with only Windows system
+  folders in PATH, exercising bundled tool discovery. This is not a clean PC.
+- Linux WSL cache smoke: two C++ runs with different inputs produced 6 and 18,
+  compiled once, and the cache-restored binary retained executable permission.
+- Installer exited 0 and created its executable and uninstall marker.
+- Packaged native UI: edited and ran Python, Java and C; C++ STL visualization;
+  Python, Java and C replays; switched drafts; browsed Java examples without
+  replacing C++; inspected generated C student.txt and its actual Documents path.
+- Restarted native UI restored all four sentinel drafts: PYTHON_DRAFT_41,
+  JAVA_DRAFT_42, C_DRAFT_43 and CPP_DRAFT_44. The first walkthrough was interrupted
+  by the computer-control session resetting; short-call rechecks then passed.
+- Final generated-file card spacing and text preview were checked in the native
+  UI after the last CSS change; the production build passed again.
+- The first installer was installed and uninstalled successfully. The final
+  rebuild includes the UI spacing fix, current compatibility notes and explicit
+  installer ProductVersion metadata.
+- Final installer: installation exited 0; 114 selected application/runtime files
+  matched SHA-256 against the staged build; another 16/16 repeated Run/Visualize
+  checks passed against the installed copy. Total packaged engine checks: 64.
+- Final installer CompanyName is Spandan; ProductVersion and FileVersion are
+  1.4.0-rc.1. Backend-ready was reached in 4.68s during parallel verification.
+- Windows policy failures were injected in unit tests. No actual SAC-enabled
+  clean machine was available. No Windows security settings were changed.
+
+MEASUREMENTS (single local matrix example; seconds, not guarantees)
+                       Initial Run   Repeat Run   Initial Visualize   Repeat
+Python, installed          0.157        0.123             0.199         0.175
+Java, installed            1.221        0.263             3.423         3.045
+C, installed               1.543        0.527             6.632         1.929
+C++, installed             2.050        0.610             3.928         2.681
+Installed launch to backend-ready: 2.03 seconds.
+Staged app restart to backend-ready: 2.12 seconds.
+Earlier first staged launch while regression tests ran: editor-to-ready 15.47s.
+Results vary with disk, antivirus, load, toolchain and program complexity.
+On the final installed copy, C++ Run was 2.692s initially and 0.872s on repeat;
+C++ Visualize was 4.712s initially and 2.659s on repeat.
+Raw timing JSON and pytest XML are in the verification folder beside this file.
+
+LIMITS BEFORE A STORE RELEASE
+This unsigned installer can trigger Windows reputation/publisher warnings.
+Native C/C++ programs compiled on-device may still be blocked by Application
+Control / Smart App Control; detecting the block does not grant permission.
+Never ship a private signing key or claim that changing publisher text signs it.
+The actual Store MSIX, clean Windows machine, SAC-enabled machine and ARM64/
+Linux/macOS desktop distributions have not been validated in this release pass.
+Unplated Store taskbar icon assets remain optional packaging polish.
+No MSIX was uploaded or submitted during this work. Microsoft must certify it.
+The existing lazy-loaded editor chunk still produces Vite's size warning.
+The FastAPI test client reports an upstream httpx deprecation warning.
+The optional automatic reuse of a prior run's files is not enabled; use Program
+options uploads to read a saved output in a subsequent execution.
+FILE instrumentation is bounded to 16 observed stream handles; disk previews
+are bounded, and arbitrary library calls/private buffering are not reconstructed.
+All possible programs, external libraries, devices and concurrency orders cannot
+be exhaustively tested. No AI model or dataset training is involved in these fixes.

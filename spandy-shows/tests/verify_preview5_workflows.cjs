@@ -1,0 +1,57 @@
+const fs=require('fs'),path=require('path'),assert=require('assert/strict');
+const {_electron}=require('C:/Users/spand/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/test');
+(async()=>{
+ const out=path.resolve('.qa/preview5-workflows-'+Date.now());fs.mkdirSync(out,{recursive:true});
+ const exe=path.resolve(process.argv[2]||'../../../outputs/Spandy-Shows-1.4.5-Comparison-Preview-5/Spandy Shows/Spandy Shows.exe');
+ const launch=()=>_electron.launch({executablePath:exe,args:['--no-integration','--data-dir='+out],timeout:90000});
+ let app=await launch();const report=[];
+ try{
+  let page=await app.firstWindow();page.setDefaultTimeout(45000);const errors=[];page.on('request',r=>{if(r.method()==='POST'&&r.url().includes('/library/'))console.log('LIBRARY WRITE',r.postData())});page.on('pageerror',e=>errors.push(e.message));await page.waitForURL('spandy://app/**');await page.locator('.monaco-editor .view-lines').waitFor();
+  await app.evaluate(({dialog,BrowserWindow})=>{
+   globalThis.saveChoice=null;globalThis.openChoice=null;
+   dialog.showSaveDialog=async(_w,options)=>{globalThis.saveOptions=options;return globalThis.saveChoice?{canceled:false,filePath:globalThis.saveChoice}:{canceled:true}};
+   dialog.showOpenDialog=async(_w,options)=>{globalThis.openOptions=options;return globalThis.openChoice?{canceled:false,filePaths:[globalThis.openChoice]}:{canceled:true}};
+   const w=BrowserWindow.getAllWindows().find(w=>w.webContents.getURL().startsWith('spandy:'));w.unmaximize();w.setBounds({width:1440,height:900});
+  });
+  const button=name=>page.getByRole('button',{name,exact:true}),close=()=>button('Close dialog').click();
+  const cases=JSON.parse(fs.readFileSync('.qa/demo-samples.json')).filter(c=>c.name==='binary');
+  const savedFiles=[];
+  for(const c of cases){
+   const label={python:'Python',java:'Java',c:'C',cpp:'C++'}[c.language];
+   await page.getByRole('tab',{name:label,exact:true}).click();
+   await page.locator('.monaco-editor').click({position:{x:100,y:45}});await page.keyboard.press('Control+A');
+   await page.evaluate(source=>{const data=new DataTransfer();data.setData('text/plain',source);document.activeElement.dispatchEvent(new ClipboardEvent('paste',{bubbles:true,cancelable:true,clipboardData:data}))},c.source);
+   await button('Save').click();await page.getByLabel('Program name',{exact:true}).fill('Saved '+label);
+   await button('Choose location…').click();await page.waitForTimeout(200);assert.equal(await page.locator('dialog[open]').count(),1,'canceled Save keeps dialog open');
+   const file=path.join(out,'chosen folder',c.language+'.spandy.json');fs.mkdirSync(path.dirname(file),{recursive:true});
+   await app.evaluate((_e,file)=>{globalThis.saveChoice=file},file);await button('Choose location…').click();await page.locator('dialog[open]').waitFor({state:'hidden'});
+   const record=JSON.parse(fs.readFileSync(file));assert.equal(record.source.replaceAll('\r','').trim(),c.source.trim());assert.equal(record.language,c.language);savedFiles.push(file);
+   const options=await app.evaluate(()=>globalThis.saveOptions);assert.ok(options.title.includes('choose a location'));assert.ok(options.properties.includes('showOverwriteConfirmation'));
+   // Import adds a library entry without replacing the editor.
+   await button('My programs').click();const before=await page.locator('.saved-item').count();
+   await app.evaluate((_e,file)=>{globalThis.openChoice=file},file);await button('Device folder · Add program').click();await page.waitForFunction(n=>document.querySelectorAll('.saved-item').length===n,before+1);
+   assert.equal((await app.evaluate(()=>globalThis.openOptions)).title,'Add a device program to My programs');await close();
+   const posted=page.waitForResponse(r=>r.url().endsWith('/jobs')&&r.request().method()==='POST');await button('Visualize').click();const request=(await posted).request().postDataJSON();assert.equal(request.source.replaceAll('\r','').trim(),c.source.trim());assert.equal(request.language,c.language);
+   await button('Stop execution').waitFor({state:'hidden'});
+   await button('Classic').click();assert.equal(await page.locator('.step-explanation').count(),1);
+   const state=c.states.find(s=>s.c.result===false);await page.locator('[aria-label="Execution step"]').evaluate((e,n)=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,''+n);e.dispatchEvent(new Event('input',{bubbles:true}))},state.i);
+   await page.locator('.step-instruction').waitFor();assert.match(await page.locator('.step-instruction').innerText(),/Next,.*checks/);
+   await page.screenshot({path:path.join(out,c.language+'-classic.png')});
+   await button('Canvas').click();assert.equal(await page.locator('.step-explanation,.explanation-drawer,.program-options').count(),0);
+   for(const result of [false,true]){
+    const s=c.states.find(s=>s.c.result===result);await page.locator('[aria-label="Execution step"]').evaluate((e,n)=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,''+n);e.dispatchEvent(new Event('input',{bubbles:true}))},s.i);await page.waitForTimeout(180);
+    assert.equal(await page.locator('.compare-result').innerText(),result?'✓ True':'✕ False');
+   }
+   await page.getByLabel('Appearance',{exact:true}).selectOption('light');await page.screenshot({path:path.join(out,c.language+'-canvas-light.png')});await page.getByLabel('Appearance',{exact:true}).selectOption('dark');
+   await app.evaluate(()=>{globalThis.saveChoice=null;globalThis.openChoice=null});
+   report.push({language:c.language,save:true,cancel:true,import:true,execution:true,classicExplanation:true,canvasExplanationHidden:true,comparison:true});console.log(label,'PASS');
+  }
+  await button('My programs').click();assert.equal(await page.locator('.saved-item').count(),8);await button('Device folder · Add program').click();assert.equal(await page.locator('.saved-item').count(),8);await close();
+  const invalid=path.join(out,'invalid.spandy.json');fs.writeFileSync(invalid,'{}');await app.evaluate((_e,file)=>{globalThis.openChoice=file},invalid);await button('My programs').click();await button('Device folder · Add program').click();await page.waitForTimeout(300);assert.equal(await page.locator('.saved-item').count(),8);await close();
+  // Verify the library survives a complete app shutdown and relaunch.
+  await app.close();app=await launch();page=await app.firstWindow();await page.waitForURL('spandy://app/**');await page.getByRole('button',{name:'My programs',exact:true}).click();await page.waitForFunction(()=>document.querySelectorAll('.saved-item').length===8);
+  assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));console.log('PASS',out);
+ }finally{await app.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
+
+

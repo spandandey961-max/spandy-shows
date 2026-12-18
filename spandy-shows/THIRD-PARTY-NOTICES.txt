@@ -1,0 +1,14 @@
+Spandy Shows original code: MIT, Copyright (c) 2026 Spandan Dey.
+CPython 3.12: Python Software Foundation License; runtime/python/LICENSE.txt.
+OpenJDK 21 / Eclipse Temurin: GPLv2 with Classpath Exception; runtime/java/legal/ and NOTICE.
+WinLibs MinGW GCC, G++, libstdc++ and GDB, including libstdc++ Python pretty-printers: component licenses and corresponding-source links supplied by WinLibs; https://winlibs.com/ and https://github.com/brechtsanders/winlibs_mingw. Preserve runtime/c component notices.
+Electron: MIT and Chromium third-party notices in LICENSE and LICENSES.chromium.html.
+Monaco Editor: MIT, https://github.com/microsoft/monaco-editor/blob/main/LICENSE.
+React: MIT, https://github.com/facebook/react/blob/main/LICENSE.
+Lucide: ISC, https://github.com/lucide-icons/lucide/blob/main/LICENSE.
+DM Sans and IBM Plex Mono: SIL Open Font License 1.1; public/fonts/ accompanying license files.
+Bundled dependency metadata: requirements.lock.txt, toolchains.lock.json and runtime/python/Lib/site-packages/*.dist-info.
+Runtime distributions retain their upstream licenses. This file is an index, not a replacement for them.
+
+Full frontend licenses and GNU license texts are in app/dist/licenses/. Font licenses are in app/dist/fonts/.
+The exact compiler distribution and checksums are in app/toolchains.lock.json. Supplier release/build/source information: https://github.com/brechtsanders/winlibs_mingw/releases/tag/16.2.0posix-14.0.0-ucrt-r2 . Preserve all runtime component notices.

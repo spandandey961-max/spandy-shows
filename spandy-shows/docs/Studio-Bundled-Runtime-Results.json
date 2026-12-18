@@ -1,0 +1,130 @@
+[
+  {
+    "language": "python",
+    "mode": "run",
+    "repeat": 1,
+    "steps": 1,
+    "durationMs": 172.0,
+    "peakMemoryMiB": 1.43
+  },
+  {
+    "language": "java",
+    "mode": "run",
+    "repeat": 1,
+    "steps": 1,
+    "durationMs": 1031.0,
+    "peakMemoryMiB": 109.57
+  },
+  {
+    "language": "c",
+    "mode": "run",
+    "repeat": 1,
+    "steps": 1,
+    "durationMs": 813.0,
+    "peakMemoryMiB": 20.01
+  },
+  {
+    "language": "cpp",
+    "mode": "run",
+    "repeat": 1,
+    "steps": 1,
+    "durationMs": 1578.0,
+    "peakMemoryMiB": 77.08
+  },
+  {
+    "language": "python",
+    "mode": "visualize",
+    "repeat": 1,
+    "steps": 5,
+    "durationMs": 203.0,
+    "peakMemoryMiB": 1.58
+  },
+  {
+    "language": "java",
+    "mode": "visualize",
+    "repeat": 1,
+    "steps": 3,
+    "durationMs": 4015.0,
+    "peakMemoryMiB": 842.36
+  },
+  {
+    "language": "c",
+    "mode": "visualize",
+    "repeat": 1,
+    "steps": 2,
+    "durationMs": 1204.0,
+    "peakMemoryMiB": 33.56
+  },
+  {
+    "language": "cpp",
+    "mode": "visualize",
+    "repeat": 1,
+    "steps": 2,
+    "durationMs": 2000.0,
+    "peakMemoryMiB": 86.75
+  },
+  {
+    "language": "python",
+    "mode": "run",
+    "repeat": 2,
+    "steps": 1,
+    "durationMs": 171.0,
+    "peakMemoryMiB": 0.92
+  },
+  {
+    "language": "java",
+    "mode": "run",
+    "repeat": 2,
+    "steps": 1,
+    "durationMs": 235.0,
+    "peakMemoryMiB": 423.91
+  },
+  {
+    "language": "c",
+    "mode": "run",
+    "repeat": 2,
+    "steps": 1,
+    "durationMs": 437.0,
+    "peakMemoryMiB": 17.77
+  },
+  {
+    "language": "cpp",
+    "mode": "run",
+    "repeat": 2,
+    "steps": 1,
+    "durationMs": 563.0,
+    "peakMemoryMiB": 23.59
+  },
+  {
+    "language": "python",
+    "mode": "visualize",
+    "repeat": 2,
+    "steps": 5,
+    "durationMs": 140.0,
+    "peakMemoryMiB": 1.44
+  },
+  {
+    "language": "java",
+    "mode": "visualize",
+    "repeat": 2,
+    "steps": 3,
+    "durationMs": 3516.0,
+    "peakMemoryMiB": 842.43
+  },
+  {
+    "language": "c",
+    "mode": "visualize",
+    "repeat": 2,
+    "steps": 2,
+    "durationMs": 797.0,
+    "peakMemoryMiB": 35.01
+  },
+  {
+    "language": "cpp",
+    "mode": "visualize",
+    "repeat": 2,
+    "steps": 2,
+    "durationMs": 1094.0,
+    "peakMemoryMiB": 30.83
+  }
+]

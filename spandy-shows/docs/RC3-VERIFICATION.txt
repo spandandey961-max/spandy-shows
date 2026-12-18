@@ -1,0 +1,48 @@
+Spandy Shows 1.4.0 RC3 — verification, 5 December 2026
+
+CHANGES
+Complete Save/Open/export/import/shared-link options; arguments and uploaded
+files persist. Legacy records default to empty options. Browser library limits
+now reject excess new saves rather than silently discarding old records.
+Storage recovery handles malformed records and blocked storage access.
+Resizable workspace with mouse/keyboard controls and saved width. Run output
+uses the outer panel's scroll region; Visualize keeps compact output, then
+explanation and memory, then files. Files jump button respects reduced motion.
+Whitespace toggle removed; file line numbers retained.
+Example-test inventory generated from the actual current four-language library.
+
+VERIFIED
+- Full backend regression: 318 passed, 2 subtests passed, 1 skipped (Linux libc
+  getline branch on Windows), zero failures/errors, 552.30 seconds.
+- Frontend/desktop unit tests: 42 passed. Production TypeScript/Vite build passed.
+- Targeted storage/API/input/Store-builder tests: 33 plus 2 subtests passed.
+- 47 actual example executions passed expected completion/error status checks:
+  C++ 13, Python 10, Java 9, C 15. This is not 500 datasets or model training.
+- 16 packaged repeated Run/Visualize matrix executions completed across all four
+  languages with the expected numerical output.
+- 8 saved-program executions passed: all four languages, Run and Visualize,
+  using arguments and uploaded files reloaded from the desktop program library.
+- Browser: 100 output lines expand to full console height with overflow visible;
+  file card follows output in Run. Visualize DOM order was output, explanation,
+  memory, files. Files jump revealed the card. Whitespace toggle absent.
+- Browser: saved arguments restored after changing the active options and
+  reopening My programs. A shared program read sys.argv[1] successfully.
+- Browser: divider mouse drag changed 46% to 56%; double-click reset to 44% and
+  reload retained it. Keyboard resize/persistence worked. Narrow viewport stacked
+  panes and hid separator without horizontal page overflow. Tested Python/C++
+  controls directly; the divider/layout code is shared by all four languages.
+- Packaged desktop log recorded Editor loaded and Workspace ready. The isolated
+  preview used a separate data directory. This is not a clean-machine test.
+- Final installer installation exited 0; installed file hashes matched stage.
+
+LIMITS AND RELEASE GATES
+The installer is unsigned. Windows Application Control may block generated
+native C/C++ executables. Security settings were not changed. Clean-machine
+Windows, actual Store MSIX install/update/certification, ARM64/macOS, Docker
+containers and OS-level 100/125/150/200% display scaling remain unverified.
+Browser viewport checks do not certify physical devices or OS DPI behaviour.
+No unlimited library, GUI, custom allocator or arbitrary concurrency support was
+added. Existing trace/output/file limits remain; see docs/COMPATIBILITY.md.
+Existing lazy-editor chunk size and upstream httpx test-client warnings remain.
+The published Microsoft Store app and GitHub repository were not modified.
+See docs/RC3-CHANGES.md for the clean-machine release checklist.

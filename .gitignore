@@ -1,0 +1,10 @@
+*.msix
+*.msixupload
+*.pfx
+*.db
+node_modules/
+__pycache__/
+.env
+.env.local
+*.o
+*.obj

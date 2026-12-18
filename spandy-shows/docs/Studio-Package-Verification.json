@@ -1,0 +1,14 @@
+{
+  "identity": {
+    "Name": "SpandanDey.SpandyShows",
+    "Publisher": "CN=F67A82FB-BD4D-49FF-AAAE-165B7B1A4C4E",
+    "Version": "1.4.0.0",
+    "ProcessorArchitecture": "x64"
+  },
+  "files": 17433,
+  "bytes": 731394626,
+  "sha256": "84a9ca878b6da2ab2c5c1b243da7bcf259cdadabddeae3d14bc532070fdd68c4",
+  "crc": "passed",
+  "frontendMatchesSource": true,
+  "backendMatchesSource": true
+}

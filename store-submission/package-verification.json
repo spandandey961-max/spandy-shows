@@ -1,0 +1,22 @@
+{
+  "identity": {
+    "Name": "SpandanDey.SpandyShows",
+    "Publisher": "CN=F67A82FB-BD4D-49FF-AAAE-165B7B1A4C4E",
+    "Version": "1.5.0.0",
+    "ProcessorArchitecture": "x64"
+  },
+  "packageFiles": 13217,
+  "payloadFilesCompared": 13210,
+  "additionalCurrentSourceFilesCompared": 67,
+  "bytes": 513563373,
+  "crc": "passed",
+  "frontendTests": { "passed": 165, "failed": 0 },
+  "nativeCompilerCacheTests": { "passed": 4, "failed": 0 },
+  "focusedBackendRetest": { "passed": 17, "failed": 0 },
+  "fullBackendSuiteRerunAfterFinalFixes": false,
+  "signature": "unsigned Store candidate",
+  "WACK": "not run",
+  "StoreSignedCleanDeviceFlight": "not run",
+  "sha256": "6c92614feb87f3bd3910eb40e6d88f000f27ba08045c97e5c43547e3cc9532c9",
+  "storeUrl": "https://apps.microsoft.com/detail/9N4LS5PXGQKQ"
+}

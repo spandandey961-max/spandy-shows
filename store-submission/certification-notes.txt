@@ -1,0 +1,9 @@
+Spandy Shows 1.5.0.0 package prepared for the existing Microsoft Store product.
+Reserved identity and x64 desktop family are documented in identity.json and
+RELEASE-VERIFICATION.md. The package uses runFullTrust to launch local language
+runtimes, compilers and debuggers for code the user enters or opens. Programs run
+with the user's permissions. Basic operation needs no app account or cloud code
+execution. Visualization records bounded execution traces and object previews.
+
+Local package validation and tested feature matrix are in RELEASE-VERIFICATION.md.
+This document does not assert Microsoft certification, Store signing or publication.

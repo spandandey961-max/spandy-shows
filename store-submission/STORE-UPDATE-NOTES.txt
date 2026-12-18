@@ -1,0 +1,6 @@
+Spandy Shows 1.5.0.0 — Store release notes
+
+This update includes editor cursor and undo stability, autocomplete improvements,
+comparison parsing fixes, bounded Canvas scrolling with stable zoom, and cached
+compiler component discovery. Existing Python, Java, C and C++ run and visualization
+features remain available. See the source release verification for exact test scope.

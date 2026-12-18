@@ -1,0 +1,3 @@
+export function decodeText(data:string){try{const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));if(bytes.includes(0))return null;return new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{return null;}}
+export function encodeText(text:string){const bytes=new TextEncoder().encode(text);let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(raw);}
+export function fileLanguage(name:string,fallback:string){return /\.py$/i.test(name)?'python':/\.java$/i.test(name)?'java':/\.(c|h|cpp|hpp|cc|cxx)$/i.test(name)?'cpp':fallback==='main'?'cpp':'plaintext';}

@@ -1,0 +1,9 @@
+{
+  "name": "spandy-shows-desktop",
+  "productName": "Spandy Shows",
+  "version": "1.5.0-preview.2",
+  "description": "See your code, step by step.",
+  "main": "main.cjs",
+  "author": "Spandan",
+  "private": true
+}

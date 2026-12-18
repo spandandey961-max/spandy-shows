@@ -1,0 +1,454 @@
+{
+  "cpp": [
+    {
+      "id": "matrix",
+      "title": "Matrix multiplication",
+      "category": "Matrices",
+      "description": "Follow two source cells into each accumulated result cell.",
+      "source": "#include <iostream>\n\nint main() {\n    int A[2][2] = {{1, 2}, {3, 4}};\n    int B[2][2] = {{5, 6}, {7, 8}};\n    int result[2][2] = {};\n\n    for (int i = 0; i < 2; ++i) {\n        for (int j = 0; j < 2; ++j) {\n            for (int k = 0; k < 2; ++k) {\n                result[i][j] += A[i][k] * B[k][j];\n            }\n        }\n    }\n\n    for (int i = 0; i < 2; ++i) {\n        for (int j = 0; j < 2; ++j) {\n            std::cout << result[i][j] << ' ';\n        }\n        std::cout << '\\n';\n    }\n}\n"
+    },
+    {
+      "id": "sum",
+      "title": "A vector and a running total",
+      "category": "Arrays",
+      "description": "Follow indexed vector elements into a running total.",
+      "source": "#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> numbers = {2, 4, 6};\n    int total = 0;\n    for (int i = 0; i < (int)numbers.size(); ++i) {\n        total += numbers[i];\n    }\n    std::cout << total << \"\\n\";\n}\n"
+    },
+    {
+      "id": "input",
+      "title": "Read until EOF",
+      "category": "Input",
+      "description": "Enter numbers and use Send EOF to finish.",
+      "source": "#include <iostream>\nint main() {\n    int value, total = 0;\n    while (std::cin >> value) {\n        total += value;\n    }\n    std::cout << total << \"\\n\";\n}\n"
+    },
+    {
+      "id": "pointer",
+      "title": "Pointers to array cells",
+      "category": "Pointers",
+      "description": "Change an array element through a pointer.",
+      "source": "#include <iostream>\nint main() {\n    int values[] = {5, 10, 15, 15};\n    int *p = &values[3];\n    *p = 40;\n    int sum = 0;\n    for (int i = 0; i < 4; ++i) {\n        sum += values[i];\n    }\n    std::cout << sum << \"\\n\";\n}\n"
+    },
+    {
+      "id": "linked-list",
+      "title": "Linked list with new and delete",
+      "category": "Pointers",
+      "description": "Follow allocated nodes and traverse their links.",
+      "source": "#include <iostream>\r\n\r\nstruct Node {\r\n    int value;\r\n    Node* next;\r\n};\r\n\r\nint main() {\r\n    Node* head = new Node{1, new Node{2, new Node{3, nullptr}}};\r\n    int sum = 0;\r\n    while (head != nullptr) {\r\n        sum += head->value;\r\n        Node* previous = head;\r\n        head = head->next;\r\n        delete previous;\r\n    }\r\n    std::cout << sum << '\\n';\r\n}\r\n"
+    },
+    {
+      "id": "frequency",
+      "title": "Character frequencies",
+      "category": "Hash maps",
+      "description": "Count characters with unordered_map.",
+      "source": "#include <iostream>\r\n#include <string>\r\n#include <unordered_map>\r\n\r\nint main() {\r\n    std::string text = \"banana\";\r\n    std::unordered_map<char, int> frequency;\r\n    for (int i = 0; i < (int)text.size(); ++i) {\r\n        frequency[text[i]]++;\r\n    }\r\n    std::cout << \"a: \" << frequency['a'] << '\\n';\r\n    std::cout << \"b: \" << frequency['b'] << '\\n';\r\n    std::cout << \"n: \" << frequency['n'] << '\\n';\r\n}\r\n"
+    },
+    {
+      "id": "adapters",
+      "title": "Priority queue and stack",
+      "category": "Heaps",
+      "description": "Inspect the maximum heap element and stack top.",
+      "source": "#include <iostream>\r\n#include <queue>\r\n#include <stack>\r\n\r\nint main() {\r\n    std::priority_queue<int> maximums;\r\n    maximums.push(3);\r\n    maximums.push(8);\r\n    std::stack<int> history;\r\n    history.push(2);\r\n    std::cout << maximums.top() + history.top() << '\\n';\r\n}\r\n"
+    },
+    {
+      "id": "graph-bfs",
+      "title": "Breadth-first search",
+      "category": "Graphs",
+      "description": "Follow a queue and visited array through a graph.",
+      "source": "#include <iostream>\r\n#include <queue>\r\n#include <vector>\r\n\r\nint main() {\r\n    std::vector<std::vector<int>> graph = {{1, 2}, {3}, {3}, {}};\r\n    std::vector<bool> visited(4);\r\n    std::queue<int> pending;\r\n    pending.push(0);\r\n    visited[0] = true;\r\n    while (!pending.empty()) {\r\n        int node = pending.front();\r\n        pending.pop();\r\n        std::cout << node;\r\n        for (int neighbor : graph[node]) {\r\n            if (!visited[neighbor]) {\r\n                visited[neighbor] = true;\r\n                pending.push(neighbor);\r\n            }\r\n        }\r\n    }\r\n    std::cout << '\\n';\r\n}\r\n"
+    },
+    {
+      "id": "dijkstra",
+      "title": "Shortest paths with Dijkstra",
+      "category": "Graphs",
+      "description": "Inspect distances and the minimum priority queue.",
+      "source": "#include <functional>\r\n#include <iostream>\r\n#include <queue>\r\n#include <utility>\r\n#include <vector>\r\n\r\nint main() {\r\n    using Entry = std::pair<int, int>;\r\n    std::vector<std::vector<Entry>> graph = {{{1, 2}, {2, 7}}, {{2, 1}}, {}};\r\n    std::vector<int> distance(3, 999);\r\n    std::priority_queue<Entry, std::vector<Entry>, std::greater<Entry>> pending;\r\n    distance[0] = 0;\r\n    pending.push({0, 0});\r\n    while (!pending.empty()) {\r\n        auto [cost, node] = pending.top();\r\n        pending.pop();\r\n        if (cost != distance[node]) {\r\n            continue;\r\n        }\r\n        for (auto [neighbor, weight] : graph[node]) {\r\n            if (distance[neighbor] > cost + weight) {\r\n                distance[neighbor] = cost + weight;\r\n                pending.push({distance[neighbor], neighbor});\r\n            }\r\n        }\r\n    }\r\n    std::cout << distance[2] << '\\n';\r\n}\r\n"
+    },
+    {
+      "id": "tree",
+      "title": "Recursive binary tree",
+      "category": "Trees",
+      "description": "Follow recursive calls through three tree nodes.",
+      "source": "#include <iostream>\r\n\r\nstruct Node {\r\n    int value;\r\n    Node* left;\r\n    Node* right;\r\n};\r\n\r\nint sum_tree(const Node* node) {\r\n    if (node == nullptr) {\r\n        return 0;\r\n    }\r\n    int left_sum = sum_tree(node->left);\r\n    int right_sum = sum_tree(node->right);\r\n    return node->value + left_sum + right_sum;\r\n}\r\n\r\nint main() {\r\n    Node left{2, nullptr, nullptr};\r\n    Node right{3, nullptr, nullptr};\r\n    Node root{1, &left, &right};\r\n    std::cout << sum_tree(&root) << '\\n';\r\n}\r\n"
+    },
+    {
+      "id": "knapsack",
+      "title": "0/1 knapsack table",
+      "category": "Dynamic programming",
+      "description": "Build a two-dimensional table of best values.",
+      "source": "#include <iostream>\r\n#include <vector>\r\n#include <algorithm>\r\n\r\nint main() {\r\n    std::vector<int> weight = {1, 2, 3};\r\n    std::vector<int> value = {6, 10, 12};\r\n    int capacity = 5;\r\n    std::vector<std::vector<int>> dp(4, std::vector<int>(capacity + 1));\r\n    for (int i = 1; i <= 3; ++i) {\r\n        for (int w = 0; w <= capacity; ++w) {\r\n            dp[i][w] = dp[i - 1][w];\r\n            if (weight[i - 1] <= w) {\r\n                dp[i][w] = std::max(dp[i][w], dp[i - 1][w - weight[i - 1]] + value[i - 1]);\r\n            }\r\n        }\r\n    }\r\n    std::cout << \"Best value: \" << dp[3][capacity] << '\\n';\r\n}\r\n"
+    },
+    {
+      "id": "window",
+      "title": "Sliding window",
+      "category": "Two pointers",
+      "description": "Move the left and right boundaries of a fixed-size window.",
+      "source": "#include <iostream>\r\n#include <vector>\r\n#include <algorithm>\r\n\r\nint main() {\r\n    std::vector<int> values = {2, 1, 5, 1, 3, 2};\r\n    int sum = 0, best = 0, left = 0;\r\n    for (int right = 0; right < (int)values.size(); ++right) {\r\n        sum += values[right];\r\n        if (right - left + 1 == 3) {\r\n            best = std::max(best, sum);\r\n            sum -= values[left];\r\n            ++left;\r\n        }\r\n    }\r\n    std::cout << \"Best window: \" << best << '\\n';\r\n}\r\n"
+    },
+    {
+      "id": "bits",
+      "title": "Bit flags",
+      "category": "Bitsets",
+      "description": "Set, flip and count individual bits.",
+      "source": "#include <iostream>\r\n#include <bitset>\r\n\r\nint main() {\r\n    std::bitset<8> flags(10);\r\n    flags.set(0);\r\n    flags.flip(3);\r\n    std::cout << flags << \" count=\" << flags.count() << '\\n';\r\n}\r\n"
+    },
+    {
+      "id": "studio-files",
+      "title": "Write and read a text file",
+      "category": "File Handling",
+      "source": "#include <fstream>\n#include <iostream>\n#include <string>\nint main() {\n    { std::ofstream file(\"report.txt\"); file << \"Spandy Shows\\n\"; }\n    std::ifstream file(\"report.txt\");\n    std::string line;\n    while (std::getline(file, line)) std::cout << line << '\\n';\n}\n",
+      "description": "A small offline example. Step through its actual runtime state."
+    }
+  ],
+  "python": [
+    {
+      "id": "sum",
+      "title": "A sum, one step at a time",
+      "category": "Functions",
+      "description": "Follow a list into a function and watch the running total grow.",
+      "source": "def sum_numbers(numbers):\n    total = 0\n    for number in numbers:\n        total = total + number\n    return total\n\nvalues = [2, 4, 6]\nanswer = sum_numbers(values)\nprint(\"The total is\", answer)\n"
+    },
+    {
+      "id": "variables",
+      "title": "Changing values",
+      "category": "Variables",
+      "description": "Watch assignment create a variable and reassignment change it.",
+      "source": "score = 10\nbonus = 5\nscore = score + bonus\nprint(score)\n"
+    },
+    {
+      "id": "loop",
+      "title": "Building a running total",
+      "category": "Loops",
+      "description": "See how a loop changes the same variable over time.",
+      "source": "total = 0\nfor number in range(1, 5):\n    total += number\nprint(total)\n"
+    },
+    {
+      "id": "recursion",
+      "title": "Inside factorial",
+      "category": "Recursion",
+      "description": "Each recursive call adds its own frame to the stack.",
+      "source": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nanswer = factorial(4)\nprint(answer)\n"
+    },
+    {
+      "id": "lists",
+      "title": "A list that grows",
+      "category": "Lists",
+      "description": "Mutate a list without changing its object identity.",
+      "source": "colors = [\"red\", \"blue\"]\ncolors.append(\"green\")\ncolors[0] = \"orange\"\nprint(colors)\n"
+    },
+    {
+      "id": "alias",
+      "title": "Two names, one list",
+      "category": "References",
+      "description": "Two arrows point to one shared object.",
+      "source": "original = [1, 2]\nalias = original\nalias.append(3)\nprint(original)\n"
+    },
+    {
+      "id": "cycle",
+      "title": "A list that points to itself",
+      "category": "References",
+      "description": "A circular reference is a real relationship, not an infinite diagram.",
+      "source": "items = []\nitems.append(items)\nalias = items\nprint(len(items))\n"
+    },
+    {
+      "id": "objects",
+      "title": "A small object",
+      "category": "Objects",
+      "description": "Inspect instance fields without calling user-defined representations.",
+      "source": "class Counter:\n    def __init__(self, value):\n        self.value = value\n    def increment(self):\n        self.value += 1\n\ncounter = Counter(2)\ncounter.increment()\nprint(counter.value)\n"
+    },
+    {
+      "id": "input",
+      "title": "Say hello",
+      "category": "Input",
+      "description": "Read the standard input you provide below the editor.",
+      "source": "name = input(\"Your name: \")\nmessage = \"Hello, \" + name\nprint(message)\n",
+      "stdin": "Spandy\n"
+    },
+    {
+      "id": "error",
+      "title": "When things go wrong",
+      "category": "Errors",
+      "description": "See the exact state when division by zero raises an exception.",
+      "source": "numerator = 10\ndenominator = 0\nresult = numerator / denominator\nprint(result)\n"
+    },
+    {
+      "id": "studio-bfs",
+      "title": "Grid breadth-first search",
+      "category": "Graphs",
+      "source": "from collections import deque\ngrid = [[0, 0, 1], [1, 0, 0], [0, 0, 0]]\nqueue = deque([(0, 0)])\nseen = {(0, 0)}\nwhile queue:\n    row, col = queue.popleft()\n    for dr, dc in [(0, 1), (1, 0), (0, -1), (-1, 0)]:\n        nr, nc = row + dr, col + dc\n        if 0 <= nr < 3 and 0 <= nc < 3 and grid[nr][nc] == 0 and (nr, nc) not in seen:\n            seen.add((nr, nc))\n            queue.append((nr, nc))\nprint(len(seen))\n",
+      "description": "A small offline example. Step through its actual runtime state."
+    },
+    {
+      "id": "studio-list",
+      "title": "Linked nodes and aliases",
+      "category": "Linked Lists",
+      "source": "class Node:\n    def __init__(self, value, next_node=None):\n        self.value = value\n        self.next = next_node\nhead = Node(10, Node(20, Node(30)))\ncurr = head\nwhile curr is not None:\n    print(curr.value)\n    curr = curr.next\n",
+      "description": "A small offline example. Step through its actual runtime state."
+    },
+    {
+      "id": "studio-tree",
+      "title": "Binary tree traversal",
+      "category": "Trees",
+      "source": "class Node:\n    def __init__(self, value, left=None, right=None):\n        self.value, self.left, self.right = value, left, right\ndef visit(node):\n    if node is None:\n        return\n    visit(node.left)\n    print(node.value)\n    visit(node.right)\nroot = Node(2, Node(1), Node(3))\nvisit(root)\n",
+      "description": "A small offline example. Step through its actual runtime state."
+    },
+    {
+      "id": "studio-dp",
+      "title": "0/1 knapsack",
+      "category": "DP",
+      "source": "weights = [1, 2, 3]\nvalues = [6, 10, 12]\ncapacity = 5\ndp = [[0] * (capacity + 1) for _ in range(4)]\nfor i in range(1, 4):\n    for w in range(capacity + 1):\n        dp[i][w] = dp[i-1][w]\n        if weights[i-1] <= w:\n            dp[i][w] = max(dp[i][w], values[i-1] + dp[i-1][w-weights[i-1]])\nprint(dp[3][capacity])\n",
+      "description": "A small offline example. Step through its actual runtime state."
+    },
+    {
+      "id": "studio-files",
+      "title": "Write and read a text file",
+      "category": "File Handling",
+      "source": "with open(\"report.txt\", \"w\") as file:\n    file.write(\"Spandy Shows\\n\")\nwith open(\"report.txt\") as file:\n    print(file.read(), end=\"\")\n",
+      "description": "A small offline example. Step through its actual runtime state."
+    },
+    {
+      "id": "studio-queue",
+      "title": "Stack and queue operations",
+      "category": "Stacks/Queues",
+      "source": "from collections import deque\nstack = [1, 2]\nstack.append(3)\nprint(stack.pop())\nqueue = deque([1, 2])\nqueue.append(3)\nprint(queue.popleft())\n",
+      "description": "A small offline example. Step through its actual runtime state."
+    }
+  ],
+  "java": [
+    {
+      "id": "sum",
+      "title": "A sum, one step at a time",
+      "category": "Functions",
+      "description": "Step into a method and follow array references.",
+      "source": "public class Main {\n    static int sum(int[] numbers) {\n        int total = 0;\n        for (int number : numbers) {\n            total += number;\n        }\n        return total;\n    }\n    public static void main(String[] args) {\n        int[] values = {2, 4, 6};\n        int answer = sum(values);\n        System.out.println(answer);\n    }\n}\n"
+    },
+    {
+      "id": "utility-once",
+      "title": "Java utility — one choice",
+      "category": "Input",
+      "description": "Choose one operation, enter its input, and finish. The menu is printed once.",
+      "source": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int choice = -1;\n\n        System.out.println(\"\\n=========================================\");\n        System.out.println(\"       SIMPLE JAVA UTILITY PROGRAM       \");\n        System.out.println(\"=========================================\");\n        System.out.println(\"1. Check Palindrome Number\");\n        System.out.println(\"2. Check Armstrong Number\");\n        System.out.println(\"3. Check Prime Number\");\n        System.out.println(\"4. Print Fibonacci Series\");\n        System.out.println(\"5. Find Factorial\");\n        System.out.println(\"6. Reverse a String\");\n        System.out.println(\"7. Find Sum of Digits\");\n        System.out.println(\"8. Check Leap Year\");\n        System.out.println(\"9. Convert Decimal to Binary\");\n        System.out.println(\"0. Exit\");\n        System.out.println(\"=========================================\");\n        System.out.print(\"Enter your choice (0-9): \");\n\n        if (scanner.hasNextInt()) {\n            choice = scanner.nextInt();\n            System.out.println();\n            \n            switch (choice) {\n                case 1:\n                    checkPalindrome(scanner);\n                    break;\n                case 2:\n                    checkArmstrong(scanner);\n                    break;\n                case 3:\n                    checkPrime(scanner);\n                    break;\n                case 4:\n                    printFibonacci(scanner);\n                    break;\n                case 5:\n                    findFactorial(scanner);\n                    break;\n                case 6:\n                    reverseString(scanner);\n                    break;\n                case 7:\n                    sumOfDigits(scanner);\n                    break;\n                case 8:\n                    checkLeapYear(scanner);\n                    break;\n                case 9:\n                    decimalToBinary(scanner);\n                    break;\n                case 0:\n                    System.out.println(\"Exiting program. Goodbye!\");\n                    break;\n                default:\n                    System.out.println(\"Invalid choice! Please select a valid option from 0 to 9.\");\n            }\n        } else {\n            System.out.println(\"Invalid input. Exiting...\");\n        }\n        \n        scanner.close();\n    }\n\n    // 1. Check Palindrome Number\n    public static void checkPalindrome(Scanner scanner) {\n        System.out.print(\"Enter an integer to check for Palindrome: \");\n        int num = scanner.nextInt();\n        int originalNum = num;\n        int reversedNum = 0;\n\n        while (num != 0) {\n            int remainder = num % 10;\n            reversedNum = reversedNum * 10 + remainder;\n            num /= 10;\n        }\n\n        if (originalNum == reversedNum) {\n            System.out.println(originalNum + \" is a Palindrome number.\");\n        } else {\n            System.out.println(originalNum + \" is not a Palindrome number.\");\n        }\n    }\n\n    // 2. Check Armstrong Number\n    public static void checkArmstrong(Scanner scanner) {\n        System.out.print(\"Enter an integer to check for Armstrong: \");\n        int num = scanner.nextInt();\n        int originalNum = num;\n        int result = 0;\n        int n = String.valueOf(Math.abs(num)).length();\n\n        originalNum = num;\n        while (originalNum != 0) {\n            int remainder = originalNum % 10;\n            result += Math.pow(remainder, n);\n            originalNum /= 10;\n        }\n\n        if (result == num) {\n            System.out.println(num + \" is an Armstrong number.\");\n        } else {\n            System.out.println(num + \" is not an Armstrong number.\");\n        }\n    }\n\n    // 3. Check Prime Number\n    public static void checkPrime(Scanner scanner) {\n        System.out.print(\"Enter a positive integer: \");\n        int num = scanner.nextInt();\n        boolean isPrime = true;\n\n        if (num <= 1) {\n            isPrime = false;\n        } else {\n            for (int i = 2; i <= Math.sqrt(num); i++) {\n                if (num % i == 0) {\n                    isPrime = false;\n                    break;\n                }\n            }\n        }\n\n        if (isPrime) {\n            System.out.println(num + \" is a Prime number.\");\n        } else {\n            System.out.println(num + \" is not a Prime number.\");\n        }\n    }\n\n    // 4. Print Fibonacci Series\n    public static void printFibonacci(Scanner scanner) {\n        System.out.print(\"Enter the number of terms for Fibonacci series: \");\n        int n = scanner.nextInt();\n\n        if (n <= 0) {\n            System.out.println(\"Please enter a positive integer.\");\n            return;\n        }\n\n        int t1 = 0, t2 = 1;\n        System.out.print(\"Fibonacci Series: \" + t1);\n\n        if (n > 1) {\n            System.out.print(\", \" + t2);\n            for (int i = 3; i <= n; i++) {\n                int nextTerm = t1 + t2;\n                System.out.print(\", \" + nextTerm);\n                t1 = t2;\n                t2 = nextTerm;\n            }\n        }\n        System.out.println();\n    }\n\n    // 5. Find Factorial\n    public static void findFactorial(Scanner scanner) {\n        System.out.print(\"Enter an integer to find its factorial: \");\n        int n = scanner.nextInt();\n\n        if (n < 0) {\n            System.out.println(\"Error! Factorial of a negative number doesn't exist.\");\n        } else {\n            long fact = 1;\n            for (int i = 1; i <= n; i++) {\n                fact *= i;\n            }\n            System.out.println(\"Factorial of \" + n + \" = \" + fact);\n        }\n    }\n\n    // 6. Reverse a String\n    public static void reverseString(Scanner scanner) {\n        System.out.print(\"Enter a string: \");\n        scanner.nextLine(); // consume leftover newline\n        String str = scanner.nextLine();\n        \n        StringBuilder reversed = new StringBuilder(str);\n        System.out.println(\"Reversed string: \" + reversed.reverse().toString());\n    }\n\n    // 7. Find Sum of Digits\n    public static void sumOfDigits(Scanner scanner) {\n        System.out.print(\"Enter an integer: \");\n        int num = scanner.nextInt();\n        int sum = 0;\n        int temp = Math.abs(num);\n\n        while (temp != 0) {\n            sum += temp % 10;\n            temp /= 10;\n        }\n\n        System.out.println(\"Sum of digits of \" + num + \" is \" + sum);\n    }\n\n    // 8. Check Leap Year\n    public static void checkLeapYear(Scanner scanner) {\n        System.out.print(\"Enter a year: \");\n        int year = scanner.nextInt();\n\n        if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {\n            System.out.println(year + \" is a Leap Year.\");\n        } else {\n            System.out.println(year + \" is not a Leap Year.\");\n        }\n    }\n\n    // 9. Convert Decimal to Binary\n    public static void decimalToBinary(Scanner scanner) {\n        System.out.print(\"Enter a decimal number: \");\n        int n = scanner.nextInt();\n        \n        if (n < 0) {\n            System.out.println(\"Binary equivalent of \" + n + \" is: -\" + Integer.toBinaryString(Math.abs(n)));\n        } else {\n            System.out.println(\"Binary equivalent of \" + n + \" is: \" + Integer.toBinaryString(n));\n        }\n    }\n}"
+    },
+    {
+      "id": "variables",
+      "title": "Changing values",
+      "category": "Variables",
+      "description": "Observe local primitive variables.",
+      "source": "public class Main {\n    public static void main(String[] args) {\n        int score = 10;\n        int bonus = 5;\n        score += bonus;\n        System.out.println(score);\n    }\n}\n"
+    },
+    {
+      "id": "loops",
+      "title": "A loop in motion",
+      "category": "Loops",
+      "description": "Track a loop counter and a running total.",
+      "source": "public class Main {\n    public static void main(String[] args) {\n        int total = 0;\n        for (int i = 1; i <= 4; i++) {\n            total += i;\n        }\n        System.out.println(total);\n    }\n}\n"
+    },
+    {
+      "id": "recursion",
+      "title": "Inside factorial",
+      "category": "Recursion",
+      "description": "Inspect distinct recursive method frames.",
+      "source": "public class Main {\n    static int factorial(int n) {\n        if (n <= 1) return 1;\n        return n * factorial(n - 1);\n    }\n    public static void main(String[] args) {\n        int answer = factorial(4);\n        System.out.println(answer);\n    }\n}\n"
+    },
+    {
+      "id": "arrays",
+      "title": "Two names, one array",
+      "category": "Arrays & references",
+      "description": "Mutation is visible through both array references.",
+      "source": "public class Main {\n    public static void main(String[] args) {\n        int[] original = {1, 2};\n        int[] alias = original;\n        alias[0] = 7;\n        System.out.println(original[0]);\n    }\n}\n"
+    },
+    {
+      "id": "objects",
+      "title": "A small object",
+      "category": "Objects",
+      "description": "See an instance and a static field.",
+      "source": "public class Main {\n    static int count = 0;\n    int value;\n    Main(int n) { value = n; count++; }\n    public static void main(String[] args) {\n        Main box = new Main(3);\n        box.value = 5;\n        System.out.println(box.value);\n    }\n}\n"
+    },
+    {
+      "id": "input",
+      "title": "Read a number",
+      "category": "Input",
+      "description": "Read provided input using Scanner.",
+      "source": "public class Main {\n    public static void main(String[] args) {\n        java.util.Scanner scanner = new java.util.Scanner(System.in);\n        int number = scanner.nextInt();\n        int doubled = number * 2;\n        System.out.println(doubled);\n    }\n}\n",
+      "stdin": "7\n"
+    },
+    {
+      "id": "error",
+      "title": "When things go wrong",
+      "category": "Errors",
+      "description": "Inspect a real JVM arithmetic exception.",
+      "source": "public class Main {\n    public static void main(String[] args) {\n        int numerator = 10;\n        int denominator = 0;\n        int result = numerator / denominator;\n        System.out.println(result);\n    }\n}\n"
+    },
+    {
+      "id": "studio-dp",
+      "title": "0/1 knapsack table",
+      "category": "DP",
+      "source": "\nclass Main {\n    public static void main(String[] args) throws Exception {\n        int[] weights = {1, 2, 3}, values = {6, 10, 12};\n        int capacity = 5;\n        int[][] dp = new int[4][6];\n        for (int i = 1; i <= 3; i++) {\n            for (int w = 0; w <= capacity; w++) {\n                dp[i][w] = dp[i-1][w];\n                if (weights[i-1] <= w) {\n                    dp[i][w] = Math.max(dp[i][w], values[i-1] + dp[i-1][w-weights[i-1]]);\n                }\n            }\n        }\n        System.out.println(dp[3][capacity]);\n    }\n}\n",
+      "description": "A small offline example. Step through its actual runtime state."
+    },
+    {
+      "id": "studio-list",
+      "title": "Linked nodes",
+      "category": "Linked Lists",
+      "source": "class Node {\n    int value;\n    Node next;\n    Node(int value, Node next) { this.value = value; this.next = next; }\n}\nclass Main {\n    public static void main(String[] args) {\n        Node head = new Node(10, new Node(20, null));\n        Node curr = head;\n        while (curr != null) {\n            System.out.println(curr.value);\n            curr = curr.next;\n        }\n    }\n}\n",
+      "description": "A small offline example. Step through its actual runtime state."
+    },
+    {
+      "id": "studio-queue",
+      "title": "Queue and stack operations",
+      "category": "Stacks/Queues",
+      "source": "\nclass Main {\n    public static void main(String[] args) throws Exception {\n        java.util.ArrayDeque<Integer> queue = new java.util.ArrayDeque<>();\n        queue.add(1);\n        queue.add(2);\n        System.out.println(queue.remove());\n        java.util.Stack<Integer> stack = new java.util.Stack<>();\n        stack.push(3);\n        stack.push(4);\n        System.out.println(stack.pop());\n    }\n}\n",
+      "description": "A small offline example. Step through its actual runtime state."
+    },
+    {
+      "id": "studio-bfs",
+      "title": "Graph breadth-first search",
+      "category": "Graphs",
+      "source": "\nclass Main {\n    public static void main(String[] args) throws Exception {\n        int[][] graph = {{1, 2}, {3}, {3}, {}};\n        boolean[] seen = new boolean[4];\n        java.util.Queue<Integer> queue = new java.util.ArrayDeque<>();\n        queue.add(0);\n        seen[0] = true;\n        while (!queue.isEmpty()) {\n            int u = queue.remove();\n            System.out.println(u);\n            for (int v : graph[u]) {\n                if (!seen[v]) { seen[v] = true; queue.add(v); }\n            }\n        }\n    }\n}\n",
+      "description": "A small offline example. Step through its actual runtime state."
+    },
+    {
+      "id": "studio-files",
+      "title": "Write and read a text file",
+      "category": "File Handling",
+      "source": "\nclass Main {\n    public static void main(String[] args) throws Exception {\n        java.nio.file.Path path = java.nio.file.Path.of(\"report.txt\");\n        java.nio.file.Files.writeString(path, \"Spandy Shows\\n\");\n        System.out.print(java.nio.file.Files.readString(path));\n    }\n}\n",
+      "description": "A small offline example. Step through its actual runtime state."
+    }
+  ],
+  "c": [
+    {
+      "id": "pointer-alias",
+      "title": "Pointers into an array",
+      "category": "Pointers",
+      "description": "Follow p and q to the same indexed cell, then watch that cell change.",
+      "source": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {3, 7};\n    int *p = a, *q = a + 1;\n    p = q;\n    *p += *q;\n    printf(\"%d %d\\n\", a[0], a[1]);\n    return 0;\n}\n"
+    },
+    {
+      "id": "pointer-offset",
+      "title": "Pointer plus one",
+      "category": "Pointers",
+      "description": "Watch p keep pointing at A[1] while *(p + 1) reads and changes A[2].",
+      "source": "#include <stdio.h>\n\nint main(void) {\n    int A[] = {10, 20, 30, 40};\n    int *p = &A[1];\n\n    int value = *(p + 1);\n    printf(\"p points to A[1] = %d\\n\", *p);\n    printf(\"*(p + 1) reads A[2] = %d\\n\", value);\n\n    A[2] = 99;\n    printf(\"After the change, A[2] = %d\\n\", *(p + 1));\n    return 0;\n}\n"
+    },
+    {
+      "id": "matrix",
+      "title": "Rows and columns",
+      "category": "Arrays",
+      "description": "A 2D array keeps its rows distinct and highlights a changed cell.",
+      "source": "#include <stdio.h>\n\nint main(void) {\n    int matrix[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    int *p = &matrix[1][2];\n    *p = 9;\n    for (int row = 0; row < 2; row++) {\n        for (int col = 0; col < 3; col++)\n            printf(\"%d \", matrix[row][col]);\n        printf(\"\\n\");\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "cube",
+      "title": "Inside a 3D array",
+      "category": "Arrays",
+      "description": "Inspect labelled slices and a pointer to one nested element.",
+      "source": "#include <stdio.h>\n\nint main(void) {\n    int cube[2][2][3] = {\n        {{1, 2, 3}, {4, 5, 6}},\n        {{7, 8, 9}, {10, 11, 12}}\n    };\n    int *p = &cube[1][0][2];\n    *p = 99;\n    printf(\"cube[1][0][2] = %d\\n\", cube[1][0][2]);\n    return 0;\n}\n"
+    },
+    {
+      "id": "input-matrix",
+      "title": "Build a matrix from input",
+      "category": "Input",
+      "description": "Enter dimensions and elements when each scanf is actually reached.",
+      "source": "#include <stdio.h>\n\nint main(void) {\n    int rows, cols;\n    printf(\"Rows (1-10): \");\n    scanf(\"%d\", &rows);\n    printf(\"Columns (1-10): \");\n    scanf(\"%d\", &cols);\n    if (rows < 1 || rows > 10 || cols < 1 || cols > 10) {\n        printf(\"Please use dimensions from 1 to 10.\\n\");\n        return 0;\n    }\n    int matrix[rows][cols];\n    for (int row = 0; row < rows; row++) {\n        for (int col = 0; col < cols; col++) {\n            printf(\"matrix[%d][%d]: \", row, col);\n            scanf(\"%d\", &matrix[row][col]);\n        }\n    }\n    printf(\"Your matrix:\\n\");\n    for (int row = 0; row < rows; row++) {\n        for (int col = 0; col < cols; col++)\n            printf(\"%d \", matrix[row][col]);\n        printf(\"\\n\");\n    }\n    return 0;\n}\n"
+    },
+    {
+      "id": "sum",
+      "title": "A sum, one step at a time",
+      "category": "Functions",
+      "description": "Follow a fixed-size array and a running total.",
+      "source": "#include <stdio.h>\n\nint sum(int numbers[3]) {\n    int total = 0;\n    for (int i = 0; i < 3; i++) {\n        total += numbers[i];\n    }\n    return total;\n}\n\nint main(void) {\n    int values[3] = {2, 4, 6};\n    int answer = sum(values);\n    printf(\"%d\\n\", answer);\n    return 0;\n}\n"
+    },
+    {
+      "id": "variables",
+      "title": "Changing values",
+      "category": "Variables",
+      "description": "Observe primitive assignment with GCC and GDB.",
+      "source": "#include <stdio.h>\nint main(void) {\n    int score = 10;\n    int bonus = 5;\n    score += bonus;\n    printf(\"%d\\n\", score);\n    return 0;\n}\n"
+    },
+    {
+      "id": "loops",
+      "title": "A loop in motion",
+      "category": "Loops",
+      "description": "Observe the state before each source line.",
+      "source": "#include <stdio.h>\nint main(void) {\n    int total = 0;\n    for (int i = 1; i <= 4; i++) {\n        total += i;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}\n"
+    },
+    {
+      "id": "recursion",
+      "title": "Inside factorial",
+      "category": "Recursion",
+      "description": "Each function call has its own local n.",
+      "source": "#include <stdio.h>\nint factorial(int n) {\n    if (n <= 1) return 1;\n    return n * factorial(n - 1);\n}\nint main(void) {\n    int answer = factorial(4);\n    printf(\"%d\\n\", answer);\n    return 0;\n}\n"
+    },
+    {
+      "id": "arrays",
+      "title": "An array that changes",
+      "category": "Arrays",
+      "description": "Fixed array bounds come from debugger type information.",
+      "source": "#include <stdio.h>\nint main(void) {\n    int values[3] = {1, 2, 3};\n    values[1] = 8;\n    printf(\"%d\\n\", values[1]);\n    return 0;\n}\n"
+    },
+    {
+      "id": "structs",
+      "title": "A small struct",
+      "category": "Structs",
+      "description": "Inspect fields of a stack-allocated structure.",
+      "source": "#include <stdio.h>\nstruct Point { int x; int y; };\nint main(void) {\n    struct Point point = {2, 3};\n    point.x = 5;\n    printf(\"%d\\n\", point.x);\n    return 0;\n}\n"
+    },
+    {
+      "id": "pointers",
+      "title": "Follow a pointer",
+      "category": "Pointers",
+      "description": "A pointer to an observed local shares its address.",
+      "source": "#include <stdio.h>\nint main(void) {\n    int number = 3;\n    int *pointer = &number;\n    *pointer = 7;\n    int *nothing = NULL;\n    printf(\"%d\\n\", number);\n    return 0;\n}\n"
+    },
+    {
+      "id": "heap-list",
+      "title": "Follow a heap list",
+      "category": "Pointers",
+      "description": "Follow two nodes, then see what changes when one is freed.",
+      "source": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n    int value;\n    struct Node *next;\n};\n\nint main(void) {\n    struct Node *head = calloc(1, sizeof *head);\n    struct Node *tail = calloc(1, sizeof *tail);\n    if (!head || !tail) {\n        free(head);\n        free(tail);\n        return 1;\n    }\n    head->value = 3;\n    tail->value = 7;\n    head->next = tail;\n    int second = head->next->value;\n    printf(\"Second value: %d\\n\", second);\n    head->next = NULL;\n    free(tail);\n    free(head);\n    return 0;\n}\n"
+    },
+    {
+      "id": "input",
+      "title": "Read a number",
+      "category": "Input",
+      "description": "Read standard input with scanf.",
+      "source": "#include <stdio.h>\nint main(void) {\n    int number = 0;\n    scanf(\"%d\", &number);\n    int doubled = number * 2;\n    printf(\"%d\\n\", doubled);\n    return 0;\n}\n",
+      "stdin": "7\n"
+    },
+    {
+      "id": "error",
+      "title": "When things go wrong",
+      "category": "Errors",
+      "description": "The debugger records the signal from integer division by zero.",
+      "source": "#include <stdio.h>\nint main(void) {\n    volatile int zero = 0;\n    int value = 10 / zero;\n    printf(\"%d\\n\", value);\n    return 0;\n}\n"
+    },
+    {
+      "id": "studio-dp",
+      "title": "0/1 knapsack table",
+      "category": "DP",
+      "source": "#include <stdio.h>\nint main(void) {\n    int weights[] = {1, 2, 3}, values[] = {6, 10, 12};\n    int dp[4][6] = {{0}};\n    for (int i = 1; i <= 3; i++) {\n        for (int w = 0; w <= 5; w++) {\n            dp[i][w] = dp[i-1][w];\n            if (weights[i-1] <= w) {\n                int take = values[i-1] + dp[i-1][w-weights[i-1]];\n                if (take > dp[i][w]) dp[i][w] = take;\n            }\n        }\n    }\n    printf(\"%d\\n\", dp[3][5]);\n    return 0;\n}\n",
+      "description": "A small offline example. Step through its actual runtime state."
+    },
+    {
+      "id": "studio-bfs",
+      "title": "Graph breadth-first search",
+      "category": "Graphs",
+      "source": "#include <stdio.h>\nint main(void) {\n    int graph[4][4] = {{0,1,1,0},{0,0,0,1},{0,0,0,1},{0,0,0,0}};\n    int queue[4] = {0}, seen[4] = {1,0,0,0};\n    int front = 0, back = 1;\n    while (front < back) {\n        int u = queue[front++];\n        printf(\"%d\\n\", u);\n        for (int v = 0; v < 4; v++) {\n            if (graph[u][v] && !seen[v]) {\n                seen[v] = 1;\n                queue[back++] = v;\n            }\n        }\n    }\n    return 0;\n}\n",
+      "description": "A small offline example. Step through its actual runtime state."
+    },
+    {
+      "id": "studio-queue",
+      "title": "An array-backed stack",
+      "category": "Stacks/Queues",
+      "source": "#include <stdio.h>\nint main(void) {\n    int stack[4], top = 0;\n    stack[top++] = 10;\n    stack[top++] = 20;\n    int value = stack[--top];\n    printf(\"%d\\n\", value);\n    return 0;\n}\n",
+      "description": "A small offline example. Step through its actual runtime state."
+    },
+    {
+      "id": "studio-files",
+      "title": "Write and read a text file",
+      "category": "File Handling",
+      "source": "#include <stdio.h>\nint main(void) {\n    FILE *file = fopen(\"report.txt\", \"w\");\n    if (!file) return 1;\n    fprintf(file, \"Spandy Shows\\n\");\n    fclose(file);\n    file = fopen(\"report.txt\", \"r\");\n    if (!file) return 1;\n    char line[80];\n    while (fgets(line, sizeof line, file)) printf(\"%s\", line);\n    fclose(file);\n    return 0;\n}\n",
+      "description": "A small offline example. Step through its actual runtime state."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+SPANDY SHOWS — VERSION 1.5.0.0 STORE PACKAGE
+
+Public product link: https://apps.microsoft.com/detail/9N4LS5PXGQKQ
+Repository: https://github.com/spandandey961-max/spandy-shows
+Source version: 1.5.0-preview.2 (complete source is in spandy-shows/)
+Support: https://github.com/spandandey961-max/spandy-shows/issues
+
+The 1.5.0.0 x64 MSIX candidate is 513,563,373 bytes (489.77 MiB).
+SHA-256: 6c92614feb87f3bd3910eb40e6d88f000f27ba08045c97e5c43547e3cc9532c9
+See RELEASE-VERIFICATION.md for test scope and publication status.
+
+Target: Windows 10 version 2004 or later and Windows 11, x64 desktop.
+The permanent Store link displays whichever version Microsoft has published. Do not
+announce the 1.5.0.0 update as available until Partner Center shows it certified
+and the public Store listing offers it. Microsoft signs accepted Store packages.
+
+The package and source use the reserved Store identity in identity.json. The MSIX
+and signing keys are kept out of this public source repository. Do not commit .env
+files, private keys, downloaded dependencies or bundled runtime binaries.

@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {stripTypeScriptTypes} from 'node:module';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+let source=fs.readFileSync(path.join(root,'src/examples.ts'),'utf8');
+source=source.replace(/import\s+(\w+)\s+from\s+'([^']+)\?raw';/g,(_,name,file)=>`const ${name}=${JSON.stringify(fs.readFileSync(path.resolve(root,'src',file),'utf8'))};`);
+source=source.replace("import {dsaExamples} from './dsaExamples';",fs.readFileSync(path.join(root,'src/dsaExamples.ts'),'utf8').replace(/import type[^;]+;/g,'').replace('export const','const'));
+const outputText=stripTypeScriptTypes(source);
+const {examples}=await import('data:text/javascript;base64,'+Buffer.from(outputText).toString('base64'));
+fs.writeFileSync(path.join(root,'tests/examples.json'),JSON.stringify(examples,null,2)+'\n');
+console.log(Object.fromEntries(Object.entries(examples).map(([language,items])=>[language,items.length])));

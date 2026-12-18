@@ -1,0 +1,22 @@
+{
+  "productName": "Spandy Shows",
+  "publisherDisplayLabel": "Spandan Dey",
+  "shortDescription": "Run Python, Java, C and C++ and explore code execution step by step.",
+  "description": "Run code locally, enter input, replay execution, inspect variables, arrays and supported memory objects, and follow references with curved arrows. Classic view and a movable Canvas support different programs and screen sizes. Save named programs locally and inspect generated files. Bundled runtimes support Python, Java, C and C++. Visualization has recording limits and bounded previews; external libraries and GUI applications are not universally bundled.",
+  "features": [
+    "Local Python, Java, C and C++ execution",
+    "Interactive input and EOF",
+    "Step playback, variables, arrays, pointers and supported objects",
+    "Stable movable Canvas cards, zoom and layout reset",
+    "Separate language drafts and named local programs",
+    "Dark/light themes, indentation, bracket completion and undo/redo"
+  ],
+  "suggestedCategory": "Education",
+  "suggestedPrice": "Free",
+  "supportUrl": "https://github.com/spandandey961-max/spandy-shows/issues",
+  "privacyPolicyUrl": "REQUIRED_AFTER_PUBLISHER_REVIEW",
+  "ageRating": "Complete the Partner Center questionnaire; no rating has been assigned.",
+  "architecture": "x64",
+  "minimumWindowsVersion": "10.0.19041.0",
+  "storeUrl": "https://apps.microsoft.com/detail/9N4LS5PXGQKQ"
+}

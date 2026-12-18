@@ -1,0 +1,77 @@
+Spandy Shows 1.4.0 RC2 — verification, 5 December 2026
+
+This is a Windows x64 test release. The published Microsoft Store app, Store
+submission and GitHub repository were not changed by this work.
+
+NINE REPORTED ISSUES
+1. Docker nested file directory: both writable directories and uploaded copies
+   receive the required permissions. Disk accounting walks nested directories
+   without following links. Snapshots include legacy files/out.txt paths.
+   Checked on Linux using UID 65532. Docker itself is unavailable on this PC.
+2. Duplicate file cards/headings: embedded snapshots omit the inner heading.
+   Replay shows only the selected step's disk state; final output files appear
+   at the final step. Browser checks confirmed one final card/heading and no
+   future file content at the start of replay.
+3. Stale generated files: editing the source hides old snapshots and final files.
+   This was checked in the browser as well as frontend tests.
+4. C/C++ completion: terminal snapshots read actual disk state after exit,
+   including buffered output flushed by normal process termination.
+5. Draft protection: switching to an edited destination restores its draft.
+   Automatic carry-over requires a completely untouched destination, including
+   input/options. Running detected code asks before replacing an edited target;
+   cancelling preserves both buffers. Verified with distinct C/C++ programs.
+6. Python/Java file replay: real snapshots are recorded at execution stops.
+   No final content is backfilled into earlier steps. Final disk refresh also
+   covers process-exit cleanup. Tests check one-line and two-line file states
+   across all four languages and both ordinary and legacy relative paths.
+7. Closed C stream slots: a deterministic compiler harness successfully opened
+   and closed 64 distinct simulated handles using the bounded 16-slot registry.
+8. Image/base64 safety: invalid base64 is handled without a render exception;
+   PNG/JPEG signatures are checked and failed image decoding shows a fallback.
+   A corrupt PNG was tested through a real Python run in the browser.
+9. Desktop Quit: the window is hidden before awaiting backend shutdown.
+   A shutdown-order test used an unfinished promise. The installed native app
+   also exited during a 60-second sleeping program; its backend exited 0 and
+   the session marker was removed. No millisecond UI timing claim is made.
+
+ADDITIONAL ISSUES CAUGHT DURING TESTING
+- Per-step directory scans initially made a 2,005-step Python trace take about
+  0.75s. Caching directory listings and checking file versions reduced it to
+  a median 0.112s in that local check. RC1's no-snapshot median was 0.025s:
+  the new observations add about 0.087s here, not an overall speed improvement.
+- The Python CLI worker now retains the user __main__ module through normal
+  interpreter shutdown, so cyclic namespaces do not lose unclosed file data.
+- Older tests needed the project working directory, an explicit project import
+  path for the isolated bundled Python, and an updated assertion for the
+  existing terminal-trace reset API. No application validation was removed.
+
+VERIFICATION
+- Full backend suite: 314 passed plus 2 subtests, 1 skipped,
+  zero failures/errors; 688.25 seconds.
+  Final evidence: rc2-tests-final.xml. Earlier failed attempts are retained
+  in the working verification folder but excluded from this source archive.
+- The Windows skip is the Linux-libc-specific getline test.
+- Frontend/desktop unit checks: 38 passed. Production TypeScript/Vite build passed.
+- Staged desktop checks: 16/16 Run/Visualize matrix executions passed.
+- Actual installed-copy checks: another 16/16 passed, across all four languages.
+- Installation exited 0. 113 selected installed app/runtime files matched the
+  staged build by SHA-256. Publisher metadata is Spandan; version 1.4.0-rc.2.
+- Uninstallation exited 0 and removed the isolated test executable.
+- Installed launch reached backend-ready in 2.01s in the later check. The earlier
+  staged cold check took 14.23s during heavy parallel verification. These are
+  local measurements, not startup guarantees for other devices.
+- Browser checks: backward file playback, one heading/card, stale-file hiding,
+  draft preservation, cancelled replacement, and corrupt-image recovery.
+
+LIMITS
+The installer is unsigned. Smart App Control / Application Control may still
+block native user-compiled C/C++ executables; error handling is not permission
+to execute them. Windows security settings were not changed.
+Actual Docker-container execution, clean-machine Windows, SAC-enabled Windows,
+ARM64/macOS distributions and the Store MSIX were not validated in this pass.
+No Store upload or certification was attempted. Do not call this Store-certified.
+File snapshots remain bounded to 8 files and 8 KiB per file; output collection
+is bounded to 8 files / 256 KiB. C metadata tracks 16 simultaneous stream slots.
+Private stdio buffers are not fabricated or flushed just to make a preview.
+The existing lazy editor-chunk size and httpx test-client warnings remain.
+No test suite can prove perfection for every possible program or device.
