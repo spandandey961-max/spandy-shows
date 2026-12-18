@@ -1,4 +1,4 @@
-const fs=require('fs'),path=require('path'),assert=require('assert/strict'),{_electron}=require('C:/Users/spand/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/test');
+const fs=require('fs'),path=require('path'),assert=require('assert/strict'),{_electron}=require(process.env.SPANDY_PLAYWRIGHT_MODULE || 'playwright/test');
 (async()=>{const out=path.resolve('.qa/preview4-manual-'+Date.now());fs.mkdirSync(out);const app=await _electron.launch({executablePath:path.resolve('../../../outputs/Spandy-Shows-1.4.5-Comparison-Preview-4/Spandy Shows/Spandy Shows.exe'),args:['--no-integration','--data-dir='+out]});try{
 const page=await app.firstWindow();await page.waitForURL('spandy://app/**');await page.locator('.monaco-editor .view-lines').waitFor();page.setDefaultTimeout(20000);
 await app.evaluate(({Menu,BrowserWindow})=>{const original=Menu.prototype.popup;Menu.prototype.popup=function(o){globalThis.testMenu=this;globalThis.testMenuInfo=this.items.map(x=>({label:x.label,role:x.role,enabled:x.enabled}));};const w=BrowserWindow.getAllWindows().find(w=>w.webContents.getURL().startsWith('spandy:'));const send=w.webContents.send.bind(w.webContents);globalThis.sent=[];w.webContents.send=(...args)=>{globalThis.sent.push(args);return send(...args)};w.unmaximize();w.setBounds({width:1280,height:720})});
@@ -28,4 +28,5 @@ const state=c.states.find(s=>s.c.result===flag);await page.locator('[aria-label=
 }
 fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));console.log('PASS',out);
 }finally{await app.close()}})().catch(e=>{console.error(e);process.exitCode=1})
+
 

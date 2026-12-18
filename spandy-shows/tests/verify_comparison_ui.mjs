@@ -3,8 +3,8 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {liveComparison} from '../src/comparison.ts';
-const require=createRequire('C:/Users/spand/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/package.json');
-const {_electron}=require('playwright/test');
+const require=createRequire(import.meta.url);
+const {_electron}=require(process.env.SPANDY_PLAYWRIGHT_MODULE || 'playwright/test');
 const root=path.resolve('../../..'),qa=path.resolve('.qa');
 const cases=JSON.parse(fs.readFileSync('.qa/comparison-traces.json','utf8')).filter(c=>c.repeat===0&&(!process.env.SPANDY_UI_PROGRAM||c.name===process.env.SPANDY_UI_PROGRAM));
 const errors=[],report=[];
@@ -88,3 +88,4 @@ try{
  }
  assert.deepEqual(errors,[]);fs.writeFileSync(path.join(qa,process.env.SPANDY_UI_RUN_ONLY?'ui-run-results.json':process.env.SPANDY_UI_PROGRAM?'ui-'+process.env.SPANDY_UI_PROGRAM+'-results.json':'ui-results.json'),JSON.stringify({report,errors},null,2));
 }finally{await app.close();}
+

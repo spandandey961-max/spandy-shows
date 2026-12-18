@@ -1,46 +1,88 @@
 # Spandy Shows
 
-**Writing code is easy. Understanding it shouldn't be hard.**
+**See Python, Java, C, and C++ execute one step at a time.** Spandy Shows is a Windows learning tool for people who want to understand how code changes variables, objects, and memory as it runs.
 
-Run and explore **Python, Java, C and C++** on Windows. Spandy Shows combines a code editor, local compilers and step-by-step runtime visualization.
+[![Preview release](https://img.shields.io/badge/release-v1.5.0--preview.2-orange)](https://github.com/spandandey961-max/spandy-shows/releases/tag/v1.5.0-preview.2)
+[![MIT license](https://img.shields.io/github/license/spandandey961-max/spandy-shows)](./LICENSE)
+[![Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-blue)](https://apps.microsoft.com/detail/9N4LS5PXGQKQ)
+[![Source validation](https://github.com/spandandey961-max/spandy-shows/actions/workflows/windows-release.yml/badge.svg?branch=main)](https://github.com/spandandey961-max/spandy-shows/actions/workflows/windows-release.yml)
 
-## Download
+## Get Spandy Shows
 
-- **Microsoft Store:** [Get Spandy Shows](https://apps.microsoft.com/detail/9N4LS5PXGQKQ) — the Store serves the latest version Microsoft has published. The 1.5.0.0 update is the current Store package candidate; availability depends on Microsoft certification and publication.
-- **Full source code:** [Download the latest source ZIP](https://github.com/spandandey961-max/spandy-shows/archive/refs/heads/main.zip) · [Browse the source folder](./spandy-shows/)
-- [Release and verification details](./store-submission/RELEASE-VERIFICATION.md) · [Report an issue](https://github.com/spandandey961-max/spandy-shows/issues) · [MIT license](./LICENSE)
+**[Download from Microsoft Store](https://apps.microsoft.com/detail/9N4LS5PXGQKQ)** · [Get the current source and release notes](https://github.com/spandandey961-max/spandy-shows/releases/tag/v1.5.0-preview.2)
 
-## Current source: 1.5.0-preview.2
+The Store link always opens Microsoft's listing. The 1.5.0.0 x64 package is a submission candidate; Store availability depends on Microsoft's certification and publication.
 
-The repository contains the complete current application source for Python, Java, C and C++. This update includes editor cursor and undo stability, curated autocomplete improvements, comparison expression fixes, smoother bounded Canvas scrolling and zoom, and persistent C/C++ compiler-cache metadata. Existing app features and Electron packaging are retained. See the [preview change and test record](./spandy-shows/docs/CLEANUP-PREVIEW-2.md) and the [full source verification report](./spandy-shows/VERIFICATION.md).
+![Spandy Shows live comparison view](./assets/readme/live-comparison.png)
 
-The associated **1.5.0.0 x64 MSIX** is a 489.77 MiB Store submission package. Its SHA-256 is recorded in [release verification](./store-submission/RELEASE-VERIFICATION.md). It was locally validated and exercised in all four languages. Microsoft certification, Store signing and a Store-signed clean-device upgrade test are not claimed. The Microsoft Store URL above is the enduring product link; until the update is published, it continues to offer Microsoft's currently released version.
+*Live comparison example: the canvas highlights the values being compared and shows the result for the current step.*
 
-## Features
+## What it does
 
-- Run Python, Java, C and C++ locally, including interactive input and EOF.
-- Replay execution with variables, call frames, supported objects, arrays and pointer/reference connections.
-- Use Classic view or a Canvas with movable cards, curved arrows, bounded pan and zoom, recenter and layout reset.
-- Edit with syntax highlighting, indentation, autocomplete, bracket completion and undo/redo.
-- Keep separate language drafts, save named programs locally and inspect generated files.
+Spandy Shows makes execution state visible while learners step through real programs. Run a snippet, pause on each statement, and inspect variables, arrays, objects, references, and output without leaving the editor.
 
-Programs execute with your Windows user's permissions. Run code you trust. Visualization and object previews have documented bounds; not every external library or GUI application is bundled. See [compatibility and limits](./spandy-shows/docs/COMPATIBILITY.md).
+- Run Python, Java, C, and C++ with interactive input.
+- Step, replay, and inspect local variables, call frames, arrays, objects, and pointer/reference relationships.
+- Compare operands in context, including the current element when an array value is involved.
+- Switch between Classic view and a pannable, zoomable Canvas with movable cards and connected curved arrows.
+- Use syntax highlighting, indentation, autocomplete, undo/redo, examples, local program storage, and generated files.
 
-## Build from source
+## Quick start
 
-The app uses React, TypeScript, Monaco Editor, Electron and a Python/FastAPI backend. Runtime states come from CPython tracing, Java JDI and GDB for C/C++; no custom trained AI model is required.
+### For learners
 
-On Windows, install Node 24+, pnpm 11 and Python 3.12, then:
+1. Install Spandy Shows from the [Microsoft Store](https://apps.microsoft.com/detail/9N4LS5PXGQKQ).
+2. Choose Python, Java, C, or C++, enter a program, and select **Visualize**.
+3. Step through execution and inspect the state. See [known limits](./spandy-shows/docs/COMPATIBILITY.md).
+
+### For developers
+
+Requirements: Windows 10/11 x64, Node.js 24+, pnpm 11.25.0, and Python 3.12. From a checkout:
 
 ```powershell
 cd spandy-shows
 pnpm install --frozen-lockfile
-pnpm run build
 pnpm test
+pnpm run build
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
 python scripts/fetch_toolchains.py
 .\launch.ps1 -TrustedLocal
 ```
 
-See the [developer README](./spandy-shows/README.md), [desktop build guide](./spandy-shows/docs/BUILD-DESKTOP.md), and [Windows publishing guide](./spandy-shows/docs/WINDOWS-PUBLISHING.md).
+See the [developer guide](./spandy-shows/README.md), [desktop build guide](./spandy-shows/docs/BUILD-DESKTOP.md), and [Windows publishing guide](./spandy-shows/docs/WINDOWS-PUBLISHING.md).
+
+## How it is built
+
+```mermaid
+flowchart LR
+  A[React and Monaco editor] --> B[Electron desktop shell]
+  B --> C[Python FastAPI execution service]
+  C --> D[CPython tracing]
+  C --> E[Java JDI tracing]
+  C --> F[GDB observation for C and C++]
+  D --> G[Step replay and Canvas]
+  E --> G
+  F --> G
+```
+
+The editor and playback UI are React/TypeScript. Electron hosts the Windows desktop app and local service. The backend records runtime state using language-specific tools rather than guessing state from source text. Local execution keeps programs on the device; programs run with the signed-in Windows user's permissions, so run only code you trust.
+
+**Trade-off:** bundling the local runtimes keeps the app usable offline but makes the Store submission package larger. The current 1.5.0.0 x64 candidate is **489.77 MiB**; its SHA-256 and package checks are documented in the [release verification](./store-submission/RELEASE-VERIFICATION.md). No smaller-size or sub-millisecond performance claim is made without a reproducible benchmark.
+
+## Compatibility and limits
+
+The current desktop package targets Windows 10 (version 2004 or later) and Windows 11 on x64. Visualization has bounded inspection and replay limits; external libraries and GUI applications are not all bundled. See [compatibility notes](./spandy-shows/docs/COMPATIBILITY.md) and [support guidance](./spandy-shows/docs/SUPPORT.md).
+
+## Roadmap
+
+Near-term project priorities are broader automated backend/compiler coverage, accessibility checks, and more short in-app demonstrations. Track or suggest work through [GitHub Issues](https://github.com/spandandey961-max/spandy-shows/issues).
+
+## Security and contribution
+
+Programs execute locally with your Windows permissions. Do not run code you do not trust. See [security guidance](./SECURITY.md) and [contribution instructions](./CONTRIBUTING.md). The project is licensed under the [MIT License](./LICENSE); bundled components are listed in [third-party notices](./spandy-shows/THIRD-PARTY-NOTICES.txt).
+
+## Release and verification
+
+The latest source snapshot is **1.5.0-preview.2**. The Store package candidate is **1.5.0.0 x64** and remains subject to Microsoft certification. Read the [release notes](./spandy-shows/docs/RELEASES.md), [preview verification](./spandy-shows/docs/CLEANUP-PREVIEW-2.md), and [Store package report](./store-submission/RELEASE-VERIFICATION.md).
+

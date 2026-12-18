@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
-const {_electron}=require('C:/Users/spand/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/test');
+const {_electron}=require(process.env.SPANDY_PLAYWRIGHT_MODULE || 'playwright/test');
 const samples={
 python:'class Vertex:\n def __init__(self,n):\n  self.n=n\n  self.edges=[]\nnodes=[Vertex(i) for i in range(9)]\nfor i in range(9):\n nodes[i].edges=[nodes[(i+1)%9],nodes[(i+3)%9]]\nprint(nodes[8].n)\n',
 java:'public class Main {\n static class Node { int n; Node next; Node(int n){this.n=n;} }\n public static void main(String[] args){\n Node[] nodes=new Node[9];\n for(int i=0;i<9;i++){nodes[i]=new Node(i);}\n for(int i=0;i<9;i++){nodes[i].next=nodes[(i+1)%9];}\n System.out.println(nodes[8].n);\n }}',
@@ -28,3 +28,4 @@ for(const [language,source] of Object.entries(samples)){
 }fs.writeFileSync(path.join(out,'completed.txt'),'All four language graph checks passed');
 }finally{await app.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
+

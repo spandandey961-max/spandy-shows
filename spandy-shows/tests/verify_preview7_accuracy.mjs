@@ -3,8 +3,8 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {liveComparison} from '../src/comparison.ts';
-const require=createRequire('C:/Users/spand/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/package.json');
-const {_electron}=require('playwright/test');
+const require=createRequire(import.meta.url);
+const {_electron}=require(process.env.SPANDY_PLAYWRIGHT_MODULE || 'playwright/test');
 const out=path.resolve('.qa/preview7-accuracy-'+Date.now());fs.mkdirSync(out,{recursive:true});
 const app=await _electron.launch({executablePath:path.resolve('../../../outputs/Spandy-Shows-1.4.5-Comparison-Preview-7/Spandy Shows/Spandy Shows.exe'),args:['--no-integration','--data-dir='+out]});
 const report=[];
@@ -35,3 +35,4 @@ try{
  }
  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));
 }finally{await app.close()}
+

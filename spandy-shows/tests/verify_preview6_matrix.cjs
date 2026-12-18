@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),assert=require('assert/strict');
-const {_electron}=require('C:/Users/spand/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/test');
+const {_electron}=require(process.env.SPANDY_PLAYWRIGHT_MODULE || 'playwright/test');
 const native=' int a[2][3]={{1,2,3},{4,5,6}};\n int b[3][2]={{7,8},{9,10},{11,12}};\n int result[2][2]={{0,0},{0,0}};\n int i,j,k;\n for(i=0;i<2;i++) {\n  for(j=0;j<2;j++) {\n   for(k=0;k<3;k++) {\n    result[i][j]+=a[i][k]*b[k][j];\n   }\n  }\n }\n';
 const samples={
  python:'a=[[1,2,3],[4,5,6]]\nb=[[7,8],[9,10],[11,12]]\nresult=[[0,0],[0,0]]\nfor i in range(2):\n for j in range(2):\n  for k in range(3):\n   result[i][j]+=a[i][k]*b[k][j]\nprint(result)\n',
@@ -40,6 +40,7 @@ const samples={
   assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));console.log('PASS',out);
  }finally{await app.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
+
 
 
 

@@ -1,0 +1,6 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Usage and compatibility notes
+    url: https://github.com/spandandey961-max/spandy-shows/blob/main/spandy-shows/docs/COMPATIBILITY.md
+    about: Check supported platforms and known limits before filing an issue.
+

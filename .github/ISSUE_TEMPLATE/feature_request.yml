@@ -1,0 +1,32 @@
+name: Feature request
+about: Suggest an improvement to Spandy Shows
+labels: enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this solve?
+      placeholder: Describe the learning or workflow difficulty.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Relevant language or area
+      options:
+        - Python
+        - Java
+        - C
+        - C++
+        - Editor
+        - Canvas / visualization
+        - Other
+    validations:
+      required: true
+

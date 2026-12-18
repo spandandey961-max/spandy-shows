@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),assert=require('assert/strict');
-const {_electron}=require('C:/Users/spand/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/test');
+const {_electron}=require(process.env.SPANDY_PLAYWRIGHT_MODULE || 'playwright/test');
 (async()=>{
  const out=path.resolve('.qa/autocomplete-ui-'+Date.now());fs.mkdirSync(out);const exe=path.resolve(process.argv[2]);
  const app=await _electron.launch({executablePath:exe,args:['--no-integration','--data-dir='+out]});
@@ -41,5 +41,6 @@ const {_electron}=require('C:/Users/spand/.cache/codex-runtimes/codex-primary-ru
  assert.deepEqual(errors,[]);await page.screenshot({path:out+'/editor.png'});console.log('PASS',out);
  }finally{await app.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
+
 
 

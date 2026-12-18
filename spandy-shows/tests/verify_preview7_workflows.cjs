@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),assert=require('assert/strict');
-const {_electron}=require('C:/Users/spand/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/test');
+const {_electron}=require(process.env.SPANDY_PLAYWRIGHT_MODULE || 'playwright/test');
 (async()=>{
  const out=path.resolve('.qa/preview7-workflows-'+Date.now());fs.mkdirSync(out,{recursive:true});
  const exe=path.resolve(process.argv[2]||'../../../outputs/Spandy-Shows-1.4.5-Comparison-Preview-7/Spandy Shows/Spandy Shows.exe');
@@ -68,5 +68,6 @@ const {_electron}=require('C:/Users/spand/.cache/codex-runtimes/codex-primary-ru
   assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));console.log('PASS',out);
  }finally{await app.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
+
 
 

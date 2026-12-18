@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),assert=require('assert/strict');
-const {_electron}=require('C:/Users/spand/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/test');
+const {_electron}=require(process.env.SPANDY_PLAYWRIGHT_MODULE || 'playwright/test');
 const samples={
  python:'n = int(input("value: "))\na = [3, 1, 4]\nfor i in range(80):\n    print("row", i)\nif n > 0:\n    print("done", a[0])\n',
  java:'import java.util.Scanner;\npublic class Main {\n public static void main(String[] args) {\n  Scanner in = new Scanner(System.in);\n  System.out.print("value: ");\n  int n = in.nextInt();\n  int[] a = {3,1,4};\n  for (int i=0;i<80;i++) {\n   System.out.println("row " + i);\n  }\n  if (n>0) {\n   System.out.println("done " + a[0]);\n  }\n }\n}',
@@ -50,5 +50,6 @@ const samples={
   assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));console.log('PASS',out);
  }finally{await app.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
+
 
 

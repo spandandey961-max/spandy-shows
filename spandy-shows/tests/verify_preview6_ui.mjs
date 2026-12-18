@@ -1,6 +1,6 @@
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createRequire} from 'node:module';
 import {liveComparison} from '../src/comparison.ts';
-const require=createRequire('C:/Users/spand/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/package.json'),{_electron}=require('playwright/test');
+const require=createRequire(import.meta.url),{_electron}=require(process.env.SPANDY_PLAYWRIGHT_MODULE || 'playwright/test');
 const root=path.resolve('../../..'),qa=path.resolve('.qa');
 const cases=JSON.parse(fs.readFileSync('.qa/extended-comparison-traces.json','utf8')).filter(c=>c.repeat===0);
 const errors=[],report=[];let geometryChecks=0;
@@ -62,5 +62,6 @@ try{
  }
  assert.deepEqual(errors,[]);fs.writeFileSync(path.join(qa,'preview6-preview6-extended-ui-results.json'),JSON.stringify({report,geometryChecks,errors},null,2));
 }finally{await app.close();}
+
 
 

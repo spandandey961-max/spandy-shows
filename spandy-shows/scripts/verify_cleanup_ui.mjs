@@ -1,5 +1,5 @@
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createRequire} from 'node:module';
-const require=createRequire('C:/Users/spand/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/package.json');const {_electron}=require('playwright/test');
+const require=createRequire(import.meta.url);const {_electron}=require(process.env.SPANDY_PLAYWRIGHT_MODULE || 'playwright/test');
 const root=path.resolve('../../..'),out=path.join(root,'outputs/Studio-2-QA');fs.mkdirSync(out,{recursive:true});
 const old=fs.readFileSync(path.join(root,'work/test-final-133-installed.mjs'),'utf8');const expression=old.slice(old.indexOf('const programs=')+15,old.indexOf(';\r\nconst report='));
 const matrices=Function('return '+expression)();
@@ -131,4 +131,5 @@ try{
  }
  assert.deepEqual(report.errors,[]);fs.writeFileSync(path.join(out,'ui-results.json'),JSON.stringify(report,null,2));
 }finally{await app.close();}
+
 
